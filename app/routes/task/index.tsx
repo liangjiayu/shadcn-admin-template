@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/toast';
 import { ModalActionType } from '@/constants';
 import { usePagination } from '@/hooks';
-import { FastApiServices } from '@/services';
+import { fastAPI } from '@/services';
 
 import { getTaskColumns } from './components/task-columns';
 import { useTaskFormDialog } from './components/task-form-dialog';
@@ -20,7 +20,7 @@ export default function TaskPage() {
   const { data, loading, pagination, refresh } = usePagination(
     ['task', 'list'],
     async ({ current, pageSize, ...rest }) => {
-      const res = await FastApiServices.Task.getTasks({
+      const res = await fastAPI.Task.getTasks({
         page: current,
         pageSize,
         ...rest,
@@ -57,7 +57,7 @@ export default function TaskPage() {
       okText: '确认删除',
       okVariant: 'destructive',
       onOk: async () => {
-        await FastApiServices.Task.deleteTask({ id: row.id });
+        await fastAPI.Task.deleteTask({ id: row.id });
         toast.add({ title: '删除成功', type: 'success' });
         refresh();
       },

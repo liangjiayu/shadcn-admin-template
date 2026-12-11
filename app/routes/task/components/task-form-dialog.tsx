@@ -30,7 +30,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/components/ui/toast';
 import { ModalActionType } from '@/constants';
-import { FastApiServices } from '@/services';
+import { fastAPI } from '@/services';
 
 import { PRIORITY_OPTIONS, STATUS_OPTIONS } from '../constants';
 
@@ -97,9 +97,9 @@ function TaskFormDialog({
 
   async function onSubmit(values: FormValues) {
     if (isEdit && initialValues) {
-      await FastApiServices.Task.updateTask({ id: initialValues.id }, values);
+      await fastAPI.Task.updateTask({ id: initialValues.id }, values);
     } else {
-      await FastApiServices.Task.createTask(values);
+      await fastAPI.Task.createTask(values);
     }
 
     toast.add({ title: isEdit ? '更新成功' : '创建成功', type: 'success' });

@@ -1,3 +1,3 @@
-import FastApiServices from "./fast-api"
+import fastAPI from './fast-api';
 
-export { FastApiServices }
+export { fastAPI };

@@ -5,7 +5,7 @@
 - 样式与组件：Tailwind CSS 4、shadcn/ui（基于 Base UI）、lucide-react
 - 状态与数据请求：Zustand、TanStack Query、ahooks、Axios
 - 表单与校验：React Hook Form、Zod
-- 表格与工具：TanStack Table、date-fns、dayjs
+- 表格与工具：TanStack Table、dayjs
 - 工程化：pnpm、oxlint、oxfmt
 
 ## 开发约定
@@ -39,7 +39,7 @@
 ## 接口规范
 
 - 运行 `npm run openapi` 生成接口函数及类型，可修改 `scripts/openapi.js` 中的 `schemaPath` 切换服务端环境
-- 发起接口请求时，统一使用 `dataseekAPI.xxx.xxx` 的调用方式
+- 发起接口请求时，统一使用 `fastAPI.xxx.xxx` 的调用方式
 - `services` 目录中的接口协议由工具自动生成，禁止手动增删或修改其中的字段
 - 使用接口时，若响应体缺少数据结构定义，应告知用户并说明对应接口及缺失内容
 - 接口异常已统一处理，业务代码通常无需重复捕获；仅在有明确的业务兜底需求时单独处理
