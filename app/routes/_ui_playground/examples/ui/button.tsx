@@ -170,7 +170,7 @@ export default function ButtonExamples() {
       <ExampleCard id="icon" title="图标">
         <ButtonIconExample />
       </ExampleCard>
-      <ExampleCard id="with-icon" title="图标">
+      <ExampleCard id="with-icon" title="带图标">
         <ButtonWithIconExample />
       </ExampleCard>
       <ExampleCard id="rounded" title="圆角">

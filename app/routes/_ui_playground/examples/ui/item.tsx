@@ -1,5 +1,6 @@
 import {
   BadgeCheckIcon,
+  ChevronDownIcon,
   ChevronRightIcon,
   InboxIcon,
   ShieldAlertIcon,
@@ -11,6 +12,13 @@ import * as React from 'react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Item,
   ItemActions,
@@ -361,6 +369,36 @@ function ItemLinkExample() {
   );
 }
 
+function ItemDropdownExample() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        选择成员 <ChevronDownIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48" align="end">
+        <DropdownMenuGroup>
+          {peopleGroup.map((person) => (
+            <DropdownMenuItem key={person.username}>
+              <Item size="xs" className="w-full p-2">
+                <ItemMedia>
+                  <Avatar className="size-6.5">
+                    <AvatarImage src={person.avatar} className="grayscale" />
+                    <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                </ItemMedia>
+                <ItemContent className="gap-0">
+                  <ItemTitle>{person.username}</ItemTitle>
+                  <ItemDescription className="leading-none">{person.email}</ItemDescription>
+                </ItemContent>
+              </Item>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export default function ItemExamples() {
   return (
     <div className="space-y-6">
@@ -390,6 +428,9 @@ export default function ItemExamples() {
       </ExampleCard>
       <ExampleCard id="link" title="链接">
         <ItemLinkExample />
+      </ExampleCard>
+      <ExampleCard id="dropdown" title="下拉菜单">
+        <ItemDropdownExample />
       </ExampleCard>
     </div>
   );

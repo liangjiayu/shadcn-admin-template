@@ -1,8 +1,10 @@
 import { SearchIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 import { ExampleCard } from '../../components/example-card';
 
@@ -67,6 +69,31 @@ function KbdInputGroupExample() {
   );
 }
 
+function KbdTooltipExample() {
+  return (
+    <div className="flex flex-wrap gap-4">
+      <ButtonGroup>
+        <Tooltip>
+          <TooltipTrigger render={<Button variant="outline" />}>保存</TooltipTrigger>
+          <TooltipContent>
+            保存更改 <Kbd>S</Kbd>
+          </TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={<Button variant="outline" />}>打印</TooltipTrigger>
+          <TooltipContent>
+            打印文档{' '}
+            <KbdGroup>
+              <Kbd>Ctrl</Kbd>
+              <Kbd>P</Kbd>
+            </KbdGroup>
+          </TooltipContent>
+        </Tooltip>
+      </ButtonGroup>
+    </div>
+  );
+}
+
 export default function KbdExamples() {
   return (
     <div className="space-y-6">
@@ -78,6 +105,9 @@ export default function KbdExamples() {
       </ExampleCard>
       <ExampleCard id="button" title="按钮">
         <KbdButtonExample />
+      </ExampleCard>
+      <ExampleCard id="tooltip" title="文字提示">
+        <KbdTooltipExample />
       </ExampleCard>
       <ExampleCard id="input-group" title="输入框组合">
         <KbdInputGroupExample />

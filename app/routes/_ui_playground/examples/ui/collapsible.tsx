@@ -1,4 +1,12 @@
-import { ChevronsUpDown, ChevronDownIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronsUpDown,
+  FileIcon,
+  FolderIcon,
+  MaximizeIcon,
+  MinimizeIcon,
+} from 'lucide-react';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -6,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import { ExampleCard } from '../../components/example-card';
 
@@ -120,6 +129,99 @@ function CollapsibleSettingsPanelExample() {
   );
 }
 
+type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
+
+const fileTreeItems: FileTreeItem[] = [
+  {
+    name: 'components',
+    items: [
+      {
+        name: 'ui',
+        items: [
+          { name: 'button.tsx' },
+          { name: 'card.tsx' },
+          { name: 'dialog.tsx' },
+          { name: 'input.tsx' },
+          { name: 'select.tsx' },
+          { name: 'table.tsx' },
+        ],
+      },
+      { name: 'login-form.tsx' },
+      { name: 'register-form.tsx' },
+    ],
+  },
+  {
+    name: 'lib',
+    items: [{ name: 'utils.ts' }, { name: 'cn.ts' }, { name: 'api.ts' }],
+  },
+  {
+    name: 'hooks',
+    items: [{ name: 'use-pagination.ts' }, { name: 'use-theme.ts' }],
+  },
+  { name: 'app.tsx' },
+  { name: 'layout.tsx' },
+  { name: 'package.json' },
+  { name: 'README.md' },
+];
+
+function renderFileTreeItem(fileItem: FileTreeItem) {
+  if ('items' in fileItem) {
+    return (
+      <Collapsible key={fileItem.name}>
+        <CollapsibleTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="sm"
+              className="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
+            />
+          }
+        >
+          <ChevronRightIcon className="transition-transform group-data-panel-open:rotate-90" />
+          <FolderIcon />
+          {fileItem.name}
+        </CollapsibleTrigger>
+        <CollapsibleContent className="mt-1 ml-5">
+          <div className="flex flex-col gap-1">
+            {fileItem.items.map((child) => renderFileTreeItem(child))}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    );
+  }
+  return (
+    <Button
+      key={fileItem.name}
+      variant="link"
+      size="sm"
+      className="w-full justify-start gap-2 text-foreground"
+    >
+      <FileIcon />
+      <span>{fileItem.name}</span>
+    </Button>
+  );
+}
+
+function CollapsibleFileTreeExample() {
+  return (
+    <Card className="mx-auto w-full max-w-64 gap-2" size="sm">
+      <CardHeader>
+        <Tabs defaultValue="explorer">
+          <TabsList className="w-full">
+            <TabsTrigger value="explorer">资源管理器</TabsTrigger>
+            <TabsTrigger value="outline">大纲</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-1">
+          {fileTreeItems.map((item) => renderFileTreeItem(item))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function CollapsibleExamples() {
   return (
     <div className="space-y-6">
@@ -131,6 +233,9 @@ export default function CollapsibleExamples() {
       </ExampleCard>
       <ExampleCard id="settings-panel" title="设置面板">
         <CollapsibleSettingsPanelExample />
+      </ExampleCard>
+      <ExampleCard id="file-tree" title="文件树">
+        <CollapsibleFileTreeExample />
       </ExampleCard>
     </div>
   );

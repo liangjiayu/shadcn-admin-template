@@ -1,4 +1,5 @@
 import { ChevronRightIcon } from 'lucide-react';
+import * as React from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 import { ExampleCard } from '../../components/example-card';
 
@@ -96,7 +98,88 @@ function CardSizeExample() {
   );
 }
 
+const spacingOptions = [
+  {
+    className: '[--card-spacing:--spacing(4)]',
+    label: '16px',
+    value: '4',
+  },
+  {
+    className: '[--card-spacing:--spacing(5)]',
+    label: '20px',
+    value: '5',
+  },
+  {
+    className: '[--card-spacing:--spacing(6)]',
+    label: '24px',
+    value: '6',
+  },
+  {
+    className: '[--card-spacing:--spacing(8)]',
+    label: '32px',
+    value: '8',
+  },
+];
+
 function CardSpacingExample() {
+  const [spacing, setSpacing] = React.useState('4');
+  const selectedSpacing = spacingOptions.find((option) => option.value === spacing);
+
+  return (
+    <div className="mx-auto grid w-full max-w-sm gap-4">
+      <ToggleGroup
+        value={[spacing]}
+        onValueChange={(value) => {
+          if (value[0]) {
+            setSpacing(value[0]);
+          }
+        }}
+        variant="outline"
+        size="sm"
+        className="justify-center"
+      >
+        {spacingOptions.map((option) => (
+          <ToggleGroupItem key={option.value} value={option.value}>
+            {option.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <Card className={selectedSpacing?.className}>
+        <CardHeader>
+          <CardTitle>登录账户</CardTitle>
+          <CardDescription>在下方输入邮箱以登录账户。</CardDescription>
+          <CardAction>
+            <Button variant="link">注册</Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={(event) => event.preventDefault()}>
+            <div className="flex flex-col gap-6">
+              <div className="grid gap-2">
+                <Label htmlFor="card-spacing-email">邮箱</Label>
+                <Input id="card-spacing-email" type="email" placeholder="m@example.com" required />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="card-spacing-password">密码</Label>
+                <Input id="card-spacing-password" type="password" required />
+              </div>
+            </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex-col gap-2">
+          <Button type="submit" className="w-full">
+            登录
+          </Button>
+          <Button variant="outline" className="w-full">
+            通过 Google 登录
+          </Button>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}
+
+function CardEdgeToEdgeExample() {
   return (
     <Card className="mx-auto w-full max-w-sm">
       <CardHeader>
@@ -155,6 +238,9 @@ export default function CardExamples() {
       </ExampleCard>
       <ExampleCard id="spacing" title="间距">
         <CardSpacingExample />
+      </ExampleCard>
+      <ExampleCard id="edge-to-edge" title="通栏内容">
+        <CardEdgeToEdgeExample />
       </ExampleCard>
       <ExampleCard id="image" title="图片">
         <CardImageExample />

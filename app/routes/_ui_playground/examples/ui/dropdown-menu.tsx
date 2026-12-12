@@ -1,4 +1,5 @@
 import {
+  BadgeCheckIcon,
   CreditCardIcon,
   LogOutIcon,
   SettingsIcon,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import * as React from 'react';
 
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -297,6 +299,40 @@ function DropdownMenuDestructiveExample() {
   );
 }
 
+function DropdownMenuAvatarExample() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" />}>
+        <Avatar>
+          <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuItem>
+            <BadgeCheckIcon />
+            账户
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <CreditCardIcon />
+            账单
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <BellIcon />
+            通知
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <LogOutIcon />
+          退出登录
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export default function DropdownMenuExamples() {
   return (
     <div className="space-y-6">
@@ -326,6 +362,9 @@ export default function DropdownMenuExamples() {
       </ExampleCard>
       <ExampleCard id="destructive" title="危险样式">
         <DropdownMenuDestructiveExample />
+      </ExampleCard>
+      <ExampleCard id="avatar" title="头像菜单">
+        <DropdownMenuAvatarExample />
       </ExampleCard>
     </div>
   );

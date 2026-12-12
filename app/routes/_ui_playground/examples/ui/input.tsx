@@ -11,6 +11,14 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 import { ExampleCard } from '../../components/example-card';
 
@@ -167,6 +175,63 @@ function InputButtonGroupExample() {
   );
 }
 
+const formCountries = [
+  { label: '中国', value: 'cn' },
+  { label: '美国', value: 'us' },
+  { label: '英国', value: 'uk' },
+];
+
+function InputFormExample() {
+  return (
+    <form className="w-full max-w-sm" onSubmit={(event) => event.preventDefault()}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="input-form-name">姓名</FieldLabel>
+          <Input id="input-form-name" type="text" placeholder="张伟" required />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="input-form-email">邮箱</FieldLabel>
+          <Input id="input-form-email" type="email" placeholder="zhangwei@example.com" />
+          <FieldDescription>我们不会向任何第三方分享您的邮箱地址。</FieldDescription>
+        </Field>
+        <div className="grid grid-cols-2 gap-4">
+          <Field>
+            <FieldLabel htmlFor="input-form-phone">手机号</FieldLabel>
+            <Input id="input-form-phone" type="tel" placeholder="+86 138 0013 8000" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="input-form-country">国家或地区</FieldLabel>
+            <Select items={formCountries} defaultValue="cn">
+              <SelectTrigger id="input-form-country">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {formCountries.map((country) => (
+                    <SelectItem key={country.value} value={country.value}>
+                      {country.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+        </div>
+        <Field>
+          <FieldLabel htmlFor="input-form-address">地址</FieldLabel>
+          <Input id="input-form-address" type="text" placeholder="朝阳区建国路 88 号" />
+        </Field>
+        <Field orientation="horizontal">
+          <Button type="button" variant="outline">
+            取消
+          </Button>
+          <Button type="submit">提交</Button>
+        </Field>
+      </FieldGroup>
+    </form>
+  );
+}
+
 export default function InputExamples() {
   return (
     <div className="space-y-6">
@@ -205,6 +270,9 @@ export default function InputExamples() {
       </ExampleCard>
       <ExampleCard id="button-group" title="按钮组">
         <InputButtonGroupExample />
+      </ExampleCard>
+      <ExampleCard id="form" title="表单">
+        <InputFormExample />
       </ExampleCard>
     </div>
   );

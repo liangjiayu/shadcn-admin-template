@@ -1,5 +1,7 @@
+import { GlobeIcon } from 'lucide-react';
 import * as React from 'react';
 
+import { Button } from '@/components/ui/button';
 import {
   Combobox,
   ComboboxContent,
@@ -10,6 +12,7 @@ import {
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
+  ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
   ComboboxCollection,
@@ -17,6 +20,7 @@ import {
   ComboboxLabel,
   ComboboxSeparator,
 } from '@/components/ui/combobox';
+import { InputGroupAddon } from '@/components/ui/input-group';
 import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item';
 
 import { ExampleCard } from '../../components/example-card';
@@ -293,6 +297,87 @@ function ComboboxAutoHighlightExample() {
   );
 }
 
+const countriesPopup = [
+  { code: '', value: '', continent: '', label: '选择国家或地区' },
+  { code: 'cn', value: 'china', label: '中国', continent: '亚洲' },
+  { code: 'jp', value: 'japan', label: '日本', continent: '亚洲' },
+  { code: 'kr', value: 'south-korea', label: '韩国', continent: '亚洲' },
+  { code: 'sg', value: 'singapore', label: '新加坡', continent: '亚洲' },
+  { code: 'gb', value: 'united-kingdom', label: '英国', continent: '欧洲' },
+  { code: 'fr', value: 'france', label: '法国', continent: '欧洲' },
+  { code: 'de', value: 'germany', label: '德国', continent: '欧洲' },
+  { code: 'us', value: 'united-states', label: '美国', continent: '北美洲' },
+  { code: 'ca', value: 'canada', label: '加拿大', continent: '北美洲' },
+  { code: 'au', value: 'australia', label: '澳大利亚', continent: '大洋洲' },
+];
+
+function ComboboxPopupExample() {
+  return (
+    <Combobox items={countriesPopup} defaultValue={countriesPopup[0]}>
+      <ComboboxTrigger
+        render={<Button variant="outline" className="w-64 justify-between font-normal" />}
+      >
+        <ComboboxValue />
+      </ComboboxTrigger>
+      <ComboboxContent>
+        <ComboboxInput showTrigger={false} placeholder="搜索国家或地区" />
+        <ComboboxEmpty>没有匹配项。</ComboboxEmpty>
+        <ComboboxList>
+          {(item) => (
+            <ComboboxItem key={item.code} value={item}>
+              {item.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+const timezonesInputGroup = [
+  {
+    value: '美洲',
+    items: ['(GMT-5) 纽约', '(GMT-8) 洛杉矶', '(GMT-6) 芝加哥', '(GMT-5) 多伦多'],
+  },
+  {
+    value: '欧洲',
+    items: ['(GMT+0) 伦敦', '(GMT+1) 巴黎', '(GMT+1) 柏林', '(GMT+1) 阿姆斯特丹'],
+  },
+  {
+    value: '亚太地区',
+    items: ['(GMT+8) 上海', '(GMT+9) 东京', '(GMT+8) 新加坡', '(GMT+11) 悉尼'],
+  },
+] as const;
+
+function ComboboxInputGroupExample() {
+  return (
+    <Combobox items={timezonesInputGroup}>
+      <ComboboxInput placeholder="选择时区">
+        <InputGroupAddon>
+          <GlobeIcon />
+        </InputGroupAddon>
+      </ComboboxInput>
+      <ComboboxContent alignOffset={-28} className="w-60">
+        <ComboboxEmpty>没有找到匹配时区。</ComboboxEmpty>
+        <ComboboxList>
+          {(group) => (
+            <ComboboxGroup key={group.value} items={group.items}>
+              <ComboboxLabel>{group.value}</ComboboxLabel>
+              <ComboboxCollection>
+                {(item) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxCollection>
+            </ComboboxGroup>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
 export default function ComboboxExamples() {
   return (
     <div className="space-y-6">
@@ -319,6 +404,12 @@ export default function ComboboxExamples() {
       </ExampleCard>
       <ExampleCard id="auto-highlight" title="自动高亮">
         <ComboboxAutoHighlightExample />
+      </ExampleCard>
+      <ExampleCard id="popup" title="弹窗触发">
+        <ComboboxPopupExample />
+      </ExampleCard>
+      <ExampleCard id="input-group" title="输入框组合">
+        <ComboboxInputGroupExample />
       </ExampleCard>
     </div>
   );

@@ -1,4 +1,6 @@
 import {
+  ChevronDownIcon,
+  MoreHorizontalIcon,
   Search,
   SearchIcon,
   EyeOffIcon,
@@ -16,6 +18,13 @@ import {
   RefreshCwIcon as IconRefresh,
 } from 'lucide-react';
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Field, FieldDescription, FieldLabel, FieldGroup } from '@/components/ui/field';
 import {
   InputGroup,
@@ -301,6 +310,51 @@ function InputGroupTextareaExample() {
   );
 }
 
+function InputGroupDropdownExample() {
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <InputGroup>
+        <InputGroupInput placeholder="输入文件名" />
+        <InputGroupAddon align="inline-end">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<InputGroupButton variant="ghost" aria-label="更多" size="icon-xs" />}
+            >
+              <MoreHorizontalIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>设置</DropdownMenuItem>
+                <DropdownMenuItem>复制路径</DropdownMenuItem>
+                <DropdownMenuItem>打开所在位置</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput placeholder="输入搜索关键词" />
+        <InputGroupAddon align="inline-end">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<InputGroupButton variant="ghost" className="pr-1.5! text-xs" />}
+            >
+              搜索范围… <ChevronDownIcon className="size-3" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>文档</DropdownMenuItem>
+                <DropdownMenuItem>博客文章</DropdownMenuItem>
+                <DropdownMenuItem>更新日志</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  );
+}
+
 export default function InputGroupExamples() {
   return (
     <div className="space-y-6">
@@ -327,6 +381,9 @@ export default function InputGroupExamples() {
       </ExampleCard>
       <ExampleCard id="kbd" title="快捷键">
         <InputGroupKbdExample />
+      </ExampleCard>
+      <ExampleCard id="dropdown" title="下拉菜单">
+        <InputGroupDropdownExample />
       </ExampleCard>
       <ExampleCard id="spinner" title="加载状态">
         <InputGroupSpinnerExample />

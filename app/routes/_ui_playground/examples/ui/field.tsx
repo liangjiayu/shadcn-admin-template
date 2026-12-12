@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Field,
@@ -313,9 +314,163 @@ function FieldFieldGroupExample() {
   );
 }
 
+const checkoutMonths = [
+  { label: '月份', value: null },
+  { label: '01', value: '01' },
+  { label: '02', value: '02' },
+  { label: '03', value: '03' },
+  { label: '04', value: '04' },
+  { label: '05', value: '05' },
+  { label: '06', value: '06' },
+  { label: '07', value: '07' },
+  { label: '08', value: '08' },
+  { label: '09', value: '09' },
+  { label: '10', value: '10' },
+  { label: '11', value: '11' },
+  { label: '12', value: '12' },
+];
+
+const checkoutYears = [
+  { label: '年份', value: null },
+  { label: '2024', value: '2024' },
+  { label: '2025', value: '2025' },
+  { label: '2026', value: '2026' },
+  { label: '2027', value: '2027' },
+  { label: '2028', value: '2028' },
+  { label: '2029', value: '2029' },
+];
+
+function FieldDemoExample() {
+  return (
+    <div className="w-full max-w-md">
+      <form onSubmit={(event) => event.preventDefault()}>
+        <FieldGroup>
+          <FieldSet>
+            <FieldLegend>支付方式</FieldLegend>
+            <FieldDescription>所有交易均经过安全加密保护</FieldDescription>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="field-demo-card-name">持卡人姓名</FieldLabel>
+                <Input id="field-demo-card-name" placeholder="张伟" required />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="field-demo-card-number">银行卡号</FieldLabel>
+                <Input id="field-demo-card-number" placeholder="1234 5678 9012 3456" required />
+                <FieldDescription>请输入 16 位银行卡号</FieldDescription>
+              </Field>
+              <div className="grid grid-cols-3 gap-4">
+                <Field>
+                  <FieldLabel htmlFor="field-demo-exp-month">月份</FieldLabel>
+                  <Select items={checkoutMonths}>
+                    <SelectTrigger id="field-demo-exp-month">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {checkoutMonths.map((item) => (
+                          <SelectItem key={item.value ?? 'placeholder'} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="field-demo-exp-year">年份</FieldLabel>
+                  <Select items={checkoutYears}>
+                    <SelectTrigger id="field-demo-exp-year">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {checkoutYears.map((item) => (
+                          <SelectItem key={item.value ?? 'placeholder'} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="field-demo-cvv">安全码</FieldLabel>
+                  <Input id="field-demo-cvv" placeholder="123" required />
+                </Field>
+              </div>
+            </FieldGroup>
+          </FieldSet>
+          <FieldSeparator />
+          <FieldSet>
+            <FieldLegend>账单地址</FieldLegend>
+            <FieldDescription>与您的支付方式关联的账单地址</FieldDescription>
+            <FieldGroup>
+              <Field orientation="horizontal">
+                <Checkbox id="field-demo-same-as-shipping" defaultChecked />
+                <FieldLabel htmlFor="field-demo-same-as-shipping" className="font-normal">
+                  与收货地址一致
+                </FieldLabel>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+          <FieldSet>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="field-demo-comments">备注</FieldLabel>
+                <Textarea
+                  id="field-demo-comments"
+                  placeholder="填写其他补充说明"
+                  className="resize-none"
+                />
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+          <Field orientation="horizontal">
+            <Button type="submit">提交</Button>
+            <Button variant="outline" type="button">
+              取消
+            </Button>
+          </Field>
+        </FieldGroup>
+      </form>
+    </div>
+  );
+}
+
+function FieldResponsiveExample() {
+  return (
+    <div className="w-full max-w-lg">
+      <form onSubmit={(event) => event.preventDefault()}>
+        <FieldSet>
+          <FieldLegend>个人资料</FieldLegend>
+          <FieldDescription>填写您的个人基本信息。</FieldDescription>
+          <FieldGroup>
+            <Field orientation="responsive">
+              <FieldContent>
+                <FieldLabel htmlFor="field-responsive-name">姓名</FieldLabel>
+                <FieldDescription>提供您的真实姓名用于身份标识</FieldDescription>
+              </FieldContent>
+              <Input id="field-responsive-name" placeholder="张伟" required />
+            </Field>
+            <Field orientation="responsive">
+              <Button type="submit">提交</Button>
+              <Button type="button" variant="outline">
+                取消
+              </Button>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+      </form>
+    </div>
+  );
+}
+
 export default function FieldExamples() {
   return (
     <div className="space-y-6">
+      <ExampleCard id="demo" title="总览">
+        <FieldDemoExample />
+      </ExampleCard>
       <ExampleCard id="input" title="输入框">
         <FieldInputExample />
       </ExampleCard>
@@ -345,6 +500,9 @@ export default function FieldExamples() {
       </ExampleCard>
       <ExampleCard id="field-group" title="字段分组">
         <FieldFieldGroupExample />
+      </ExampleCard>
+      <ExampleCard id="responsive" title="响应式布局">
+        <FieldResponsiveExample />
       </ExampleCard>
     </div>
   );

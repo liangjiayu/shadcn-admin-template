@@ -79,6 +79,27 @@ function ToastTypesExample() {
   );
 }
 
+function showPromiseToast() {
+  toast.promise(
+    new Promise<{ name: string }>((resolve) => {
+      window.setTimeout(() => resolve({ name: '日程活动' }), 2000);
+    }),
+    {
+      loading: '正在创建活动…',
+      success: (data) => `${data.name}已创建。`,
+      error: '无法创建活动。',
+    },
+  );
+}
+
+function ToastPromiseExample() {
+  return (
+    <Button variant="outline" onClick={showPromiseToast}>
+      创建活动
+    </Button>
+  );
+}
+
 export default function ToastExamples() {
   return (
     <div className="space-y-6">
@@ -87,6 +108,9 @@ export default function ToastExamples() {
       </ExampleCard>
       <ExampleCard id="types" title="通知类型">
         <ToastTypesExample />
+      </ExampleCard>
+      <ExampleCard id="promise" title="异步状态">
+        <ToastPromiseExample />
       </ExampleCard>
     </div>
   );

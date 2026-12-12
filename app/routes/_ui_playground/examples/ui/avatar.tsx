@@ -8,6 +8,15 @@ import {
   AvatarGroup,
   AvatarGroupCount,
 } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 import { ExampleCard } from '../../components/example-card';
 
@@ -122,6 +131,30 @@ function AvatarSizesExample() {
   );
 }
 
+function AvatarDropdownExample() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="rounded-full" />}>
+        <Avatar>
+          <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-32">
+        <DropdownMenuGroup>
+          <DropdownMenuItem>个人资料</DropdownMenuItem>
+          <DropdownMenuItem>账单</DropdownMenuItem>
+          <DropdownMenuItem>设置</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem variant="destructive">退出登录</DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export default function AvatarExamples() {
   return (
     <div className="space-y-6">
@@ -145,6 +178,9 @@ export default function AvatarExamples() {
       </ExampleCard>
       <ExampleCard id="sizes" title="尺寸">
         <AvatarSizesExample />
+      </ExampleCard>
+      <ExampleCard id="dropdown" title="下拉菜单">
+        <AvatarDropdownExample />
       </ExampleCard>
     </div>
   );
