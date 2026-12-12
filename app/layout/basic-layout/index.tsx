@@ -7,7 +7,7 @@ export default function BasicLayout() {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-dvh bg-background text-foreground">
+    <div className="flex min-h-dvh">
       <LayoutSidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
       <main className="flex min-w-0 flex-1 flex-col">
         <Outlet />

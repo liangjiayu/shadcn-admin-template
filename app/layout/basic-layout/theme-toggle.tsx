@@ -8,7 +8,7 @@ import {
   DropdownMenuSubTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ThemeMode } from '@/constants';
-import { useGlobalStore } from '@/store/global-store';
+import { useGlobalStore } from '@/store';
 
 const options = [
   { mode: ThemeMode.System, label: '跟随系统', icon: Monitor },
