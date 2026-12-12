@@ -1,29 +1,31 @@
 import { cn } from 'cn';
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-import { componentPath, libraries, type PlaygroundLibrary } from '../navigation';
+import {
+  componentPath,
+  isPlaygroundLibrary,
+  libraries,
+  libraryKeys,
+  type PlaygroundLibrary,
+} from '../navigation';
 
-export function ComponentDirectory({
-  library,
-  onLibraryChange,
-  scrollPositions,
-  onScrollPositionChange,
-}: {
+type ComponentDirectoryProps = {
   library: PlaygroundLibrary;
   onLibraryChange: (library: PlaygroundLibrary) => void;
-  scrollPositions: RefObject<Record<PlaygroundLibrary, number>>;
-  onScrollPositionChange: (library: PlaygroundLibrary, position: number) => void;
-}) {
+};
+
+export function ComponentDirectory({ library, onLibraryChange }: ComponentDirectoryProps) {
   const groups = libraries[library].groups;
   const { pathname } = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
+  const scrollPositions = useRef<Partial<Record<PlaygroundLibrary, number>>>({});
 
   useEffect(() => {
-    if (navRef.current) navRef.current.scrollTop = scrollPositions.current[library];
-  }, [library, scrollPositions]);
+    if (navRef.current) navRef.current.scrollTop = scrollPositions.current[library] ?? 0;
+  }, [library]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -39,12 +41,12 @@ export function ComponentDirectory({
       <Tabs
         value={library}
         onValueChange={(value) => {
-          if (value === 'ui' || value === 'pro-ui') onLibraryChange(value);
+          if (typeof value === 'string' && isPlaygroundLibrary(value)) onLibraryChange(value);
         }}
         className="shrink-0 px-2"
       >
         <TabsList aria-label="组件库" className="w-full">
-          {(Object.keys(libraries) as PlaygroundLibrary[]).map((value) => (
+          {libraryKeys.map((value) => (
             <TabsTrigger key={value} value={value}>
               {libraries[value].name}
             </TabsTrigger>
@@ -55,7 +57,7 @@ export function ComponentDirectory({
         key={library}
         ref={navRef}
         onScroll={(event) => {
-          onScrollPositionChange(library, event.currentTarget.scrollTop);
+          scrollPositions.current[library] = event.currentTarget.scrollTop;
         }}
         className="min-h-0 flex-1 scrollbar-thin overflow-y-auto overscroll-contain"
       >

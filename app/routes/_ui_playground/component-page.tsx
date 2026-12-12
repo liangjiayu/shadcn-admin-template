@@ -5,12 +5,12 @@ import { Spinner } from '@/components/ui/spinner';
 
 import type { Route } from './+types/component-page';
 import ComponentNotFound from './components/component-not-found';
-import { findComponent } from './navigation';
+import { findComponent, findComponentByParams } from './navigation';
 
 export const handle = { name: '组件演示' };
 
 export function clientLoader({ params }: Route.ClientLoaderArgs) {
-  const component = findComponent(`/_ui_playground/${params.library}/${params.component}`);
+  const component = findComponentByParams(params.library, params.component);
   if (!component) throw new Response('组件不存在', { status: 404 });
   return { path: component.path };
 }
@@ -51,7 +51,8 @@ function AnchorScroll() {
 
 export default function ComponentPage({ loaderData }: Route.ComponentProps) {
   const { path } = loaderData;
-  const component = findComponent(path)!;
+  const component = findComponent(path);
+  if (!component) return <ComponentNotFound />;
   const Content = component.Content;
 
   return (

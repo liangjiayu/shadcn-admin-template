@@ -1,0 +1,102 @@
+import { lazy } from 'react';
+
+import type { PlaygroundLibraryConfig } from '../../types';
+
+export const proUiLibrary = {
+  name: 'Pro UI 组件',
+  defaultComponent: 'pro-pagination',
+  groups: [
+    {
+      id: 'basic',
+      name: '基础',
+      components: [
+        {
+          slug: 'pro-pagination',
+          name: 'ProPagination 增强分页',
+          Content: lazy(() => import('./pro-pagination')),
+        },
+        {
+          slug: 'pro-table',
+          name: 'ProTable 增强表格',
+          Content: lazy(() => import('./pro-table')),
+        },
+        {
+          slug: 'pro-confirm',
+          name: 'ProConfirm 确认弹窗',
+          Content: lazy(() => import('./pro-confirm')),
+        },
+      ],
+    },
+    {
+      id: 'form',
+      name: '增强表单',
+      components: [
+        {
+          slug: 'pro-form',
+          name: 'ProForm 表单基础',
+          Content: lazy(() => import('./pro-form')),
+        },
+        {
+          slug: 'pro-form-input',
+          name: 'ProFormInput 输入框',
+          Content: lazy(() => import('./pro-form-input')),
+        },
+        {
+          slug: 'pro-form-password',
+          name: 'ProFormPassword 密码框',
+          Content: lazy(() => import('./pro-form-password')),
+        },
+        {
+          slug: 'pro-form-textarea',
+          name: 'ProFormTextarea 多行输入',
+          Content: lazy(() => import('./pro-form-textarea')),
+        },
+        {
+          slug: 'pro-form-number',
+          name: 'ProFormNumber 数字输入',
+          Content: lazy(() => import('./pro-form-number')),
+        },
+        {
+          slug: 'pro-form-select',
+          name: 'ProFormSelect 选择器',
+          Content: lazy(() => import('./pro-form-select')),
+        },
+        {
+          slug: 'pro-form-combobox',
+          name: 'ProFormCombobox 搜索选择',
+          Content: lazy(() => import('./pro-form-combobox')),
+        },
+        {
+          slug: 'pro-form-slider',
+          name: 'ProFormSlider 滑块',
+          Content: lazy(() => import('./pro-form-slider')),
+        },
+        {
+          slug: 'pro-form-checkbox',
+          name: 'ProFormCheckbox 复选框',
+          Content: lazy(() => import('./pro-form-checkbox')),
+        },
+        {
+          slug: 'pro-form-checkbox-group',
+          name: 'ProFormCheckboxGroup 复选框组',
+          Content: lazy(() => import('./pro-form-checkbox-group')),
+        },
+        {
+          slug: 'pro-form-radio-group',
+          name: 'ProFormRadioGroup 单选组',
+          Content: lazy(() => import('./pro-form-radio-group')),
+        },
+        {
+          slug: 'pro-form-switch',
+          name: 'ProFormSwitch 开关',
+          Content: lazy(() => import('./pro-form-switch')),
+        },
+        {
+          slug: 'pro-form-date-picker',
+          name: 'ProFormDatePicker 日期选择',
+          Content: lazy(() => import('./pro-form-date-picker')),
+        },
+      ],
+    },
+  ],
+} satisfies PlaygroundLibraryConfig;
