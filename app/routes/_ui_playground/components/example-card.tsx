@@ -38,7 +38,9 @@ export function ExampleCard({ id, title, description, children }: ExampleCardPro
           <div className="text-sm leading-6 text-muted-foreground">{description}</div>
         )}
       </div>
-      <ExampleErrorBoundary>{children}</ExampleErrorBoundary>
+      <div>
+        <ExampleErrorBoundary>{children}</ExampleErrorBoundary>
+      </div>
     </div>
   );
 }
