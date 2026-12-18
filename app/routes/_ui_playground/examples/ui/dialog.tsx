@@ -97,7 +97,7 @@ function DialogStickyFooterExample() {
           <DialogTitle>固定页脚</DialogTitle>
           <DialogDescription>正文滚动时，页脚操作始终保持可见。</DialogDescription>
         </DialogHeader>
-        <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
+        <div className="-mx-5 no-scrollbar max-h-[50vh] overflow-y-auto px-5">
           {Array.from({ length: 10 }).map((_, index) => (
             <div key={index} className="mb-4 leading-normal">
               这是一段用于展示滚动效果的示例文字。内容较长时，可以在面板内滚动阅读；标题和操作区的布局由对应示例决定。重复的段落用于模拟真实内容的长度，便于观察滚动区域、边界和留白。
@@ -121,7 +121,7 @@ function DialogScrollableContentExample() {
           <DialogTitle>滚动内容</DialogTitle>
           <DialogDescription>此对话框的内容可以滚动。</DialogDescription>
         </DialogHeader>
-        <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
+        <div className="-mx-5 no-scrollbar max-h-[50vh] overflow-y-auto px-5">
           {Array.from({ length: 10 }).map((_, index) => (
             <div key={index} className="mb-4 leading-normal">
               这是一段用于展示滚动效果的示例文字。内容较长时，可以在面板内滚动阅读；标题和操作区的布局由对应示例决定。重复的段落用于模拟真实内容的长度，便于观察滚动区域、边界和留白。

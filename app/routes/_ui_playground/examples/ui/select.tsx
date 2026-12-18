@@ -59,7 +59,7 @@ const itemsAlignItemWithTrigger = [
   { label: '菠萝', value: 'pineapple' },
 ];
 function SelectAlignItemWithTriggerExample() {
-  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true);
+  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(false);
   return (
     <FieldGroup className="w-full max-w-xs">
       <Field orientation="horizontal">

@@ -77,11 +77,6 @@ export const uiLibrary = {
           Content: lazy(() => import('./input-group')),
         },
         {
-          slug: 'native-select',
-          name: 'NativeSelect 原生选择器',
-          Content: lazy(() => import('./native-select')),
-        },
-        {
           slug: 'radio-group',
           name: 'RadioGroup 单选组',
           Content: lazy(() => import('./radio-group')),
