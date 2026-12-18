@@ -1,5 +1,5 @@
 {
-  "include": ["app", "vite.config.ts", ".react-router/types/**/*"],
+  "include": ["app", "tests", "vite.config.ts", "vitest.config.ts", ".react-router/types/**/*"],
   "exclude": ["node_modules", "build"],
   "compilerOptions": {
     /* Base */
