@@ -18,6 +18,7 @@ export type {
 export { Toaster, toast } from './toast';
 export type {
   ToastAddOptions,
+  ToastData,
   ToastPromiseOptions,
   ToastShortcutOptions,
   ToastType,

@@ -35,7 +35,7 @@ function showActionToast() {
         toast.close(id);
       },
     },
-    closable: true,
+    data: { closable: true },
     description: '12 月 3 日，星期日，上午 9:00',
     title: '日程活动已创建',
     type: 'success',
@@ -47,7 +47,9 @@ function RichContentExample() {
     <div className="flex flex-wrap gap-2">
       <Button
         variant="outline"
-        onClick={() => toast.info('这是一条可手动关闭的提示', { closable: true, timeout: 0 })}
+        onClick={() =>
+          toast.info('这是一条可手动关闭的提示', { data: { closable: true }, timeout: 0 })
+        }
       >
         可关闭提示
       </Button>
@@ -123,7 +125,7 @@ export default function ToastExamples() {
       <ExampleCard
         id="rich"
         title="可关闭与扩展内容"
-        description="按需配置 closable、description 与 actionProps。"
+        description="按需配置 data.closable、description 与 actionProps。"
       >
         <RichContentExample />
       </ExampleCard>
@@ -137,7 +139,7 @@ export default function ToastExamples() {
       <ExampleCard
         id="stack"
         title="连续堆叠与关闭"
-        description="顶部居中垂直平铺展开，新消息追加在下方，默认最多同时展示 5 条。"
+        description="顶部居中垂直平铺展开，新消息展示在最前，默认最多同时展示 3 条。"
       >
         <StackExample />
       </ExampleCard>

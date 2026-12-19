@@ -38,7 +38,7 @@ describe('toast', () => {
           children: '撤销',
           onClick: onUndo,
         },
-        closable: true,
+        data: { closable: true },
         description: '详细说明文案',
         title: '操作完成',
         type: 'info',
@@ -69,7 +69,7 @@ describe('toast', () => {
 
     act(() => {
       toast.update(id, {
-        closable: true,
+        data: { closable: true },
         title: '加载完成',
         type: 'success',
       });
@@ -125,7 +125,7 @@ describe('toast', () => {
     let failedPromise!: Promise<void>;
     act(() => {
       failedPromise = toast.promise(errorPromise, {
-        error: { closable: true, title: '同步失败' },
+        error: { data: { closable: true }, description: '同步失败' },
         loading: '正在同步…',
         success: '同步成功',
       });
@@ -155,7 +155,7 @@ describe('toast', () => {
     expect(screen.getByText('常驻加载消息')).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(5000);
     });
 
     expect(screen.queryByText('自动关闭消息')).not.toBeInTheDocument();
@@ -181,5 +181,7 @@ describe('toast', () => {
     expect(limitedToast).toHaveAttribute('data-limited');
     expect(visibleToast2).not.toHaveAttribute('data-limited');
     expect(visibleToast3).not.toHaveAttribute('data-limited');
+    expect(visibleToast3).toHaveStyle({ '--toast-index': '0' });
+    expect(visibleToast2).toHaveStyle({ '--toast-index': '1' });
   });
 });

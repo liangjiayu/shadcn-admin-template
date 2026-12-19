@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 
-export type CustomIconProps = ComponentProps<'svg'> & {
+export type IconProps = ComponentProps<'svg'> & {
   size?: number | string;
 };
 
@@ -13,12 +13,12 @@ export function BaseIcon({
   viewBox = '0 0 24 24',
   width,
   ...props
-}: CustomIconProps) {
+}: IconProps) {
   return (
     <svg
       aria-hidden={props['aria-label'] ? undefined : true}
       className={cn('inline-block shrink-0', className)}
-      data-slot="custom-icon"
+      data-slot="icon"
       height={height ?? size}
       viewBox={viewBox}
       width={width ?? size}

@@ -1,6 +1,6 @@
-import { BaseIcon, type CustomIconProps } from './base-icon';
+import { BaseIcon, type IconProps } from './base-icon';
 
-export function WechatIcon(props: CustomIconProps) {
+export function WechatIcon(props: IconProps) {
   return (
     <BaseIcon fill="none" {...props}>
       <path

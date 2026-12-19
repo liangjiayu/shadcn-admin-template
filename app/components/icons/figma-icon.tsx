@@ -1,6 +1,6 @@
-import { BaseIcon, type CustomIconProps } from './base-icon';
+import { BaseIcon, type IconProps } from './base-icon';
 
-export function FigmaIcon(props: CustomIconProps) {
+export function FigmaIcon(props: IconProps) {
   return (
     <BaseIcon fill="none" {...props}>
       <path d="M8 0h4v8H8a4 4 0 0 1 0-8Z" fill="#F24E1E" />

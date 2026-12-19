@@ -11,9 +11,9 @@ export const proUiLibrary = {
       name: '基础',
       components: [
         {
-          slug: 'custom-icon',
-          name: 'CustomIcon 自定义图标',
-          Content: lazy(() => import('./custom-icon')),
+          slug: 'icons',
+          name: 'Icons 图标',
+          Content: lazy(() => import('./icons')),
         },
         {
           slug: 'pro-pagination',

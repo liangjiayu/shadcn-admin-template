@@ -1,6 +1,6 @@
-import { BaseIcon, type CustomIconProps } from './base-icon';
+import { BaseIcon, type IconProps } from './base-icon';
 
-export function GoogleIcon(props: CustomIconProps) {
+export function GoogleIcon(props: IconProps) {
   return (
     <BaseIcon fill="none" viewBox="0 0 48 48" {...props}>
       <path

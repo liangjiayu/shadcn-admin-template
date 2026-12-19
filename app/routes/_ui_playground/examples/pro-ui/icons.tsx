@@ -3,20 +3,20 @@ import { type ComponentType, useEffect, useRef, useState } from 'react';
 
 import {
   AppleIcon,
-  type CustomIconProps,
   FigmaIcon,
   GithubIcon,
   GoogleIcon,
+  type IconProps,
   WechatIcon,
   XIcon,
-} from '@/components/custom-icon';
+} from '@/components/icons';
 import { toast } from '@/components/pro-ui';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 import { ExampleCard } from '../../components/example-card';
 
 type IconItem = {
-  Component: ComponentType<CustomIconProps>;
+  Component: ComponentType<IconProps>;
   name: string;
 };
 
@@ -103,7 +103,7 @@ function ColorExample() {
   );
 }
 
-export default function CustomIconExamples() {
+export default function IconsExamples() {
   return (
     <div className="space-y-6">
       <ExampleCard id="overview" title="图标总览" description="悬停查看组件名，点击即可复制。">
