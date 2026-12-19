@@ -146,7 +146,7 @@ describe('toast', () => {
     expect(screen.getByRole('button', { name: '关闭通知' })).toBeInTheDocument();
   });
 
-  it('auto-dismisses after default timeout while keeping loading toasts open', () => {
+  it('auto-dismisses after default 3000ms timeout while keeping loading toasts open', () => {
     vi.useFakeTimers();
     render(<Toaster />);
 
@@ -159,7 +159,13 @@ describe('toast', () => {
     expect(screen.getByText('常驻加载消息')).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(5000);
+      vi.advanceTimersByTime(2999);
+    });
+
+    expect(screen.getByText('自动关闭消息')).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
     });
 
     expect(screen.queryByText('自动关闭消息')).not.toBeInTheDocument();

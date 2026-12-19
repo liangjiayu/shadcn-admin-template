@@ -179,16 +179,17 @@ function ToastList() {
 export function Toaster({
   children,
   limit = 5,
+  timeout = 3000,
   toastManager: manager = toastManager,
   ...props
 }: ToasterProps) {
   return (
-    <ToastPrimitive.Provider limit={limit} toastManager={manager} {...props}>
+    <ToastPrimitive.Provider limit={limit} timeout={timeout} toastManager={manager} {...props}>
       {children}
       <ToastPrimitive.Portal data-slot="toast-portal">
         <ToastPrimitive.Viewport
           data-slot="toast-viewport"
-          className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 outline-none"
+          className="pointer-events-none fixed inset-x-0 top-4 z-100 px-4 outline-none"
         >
           <ToastList />
         </ToastPrimitive.Viewport>
