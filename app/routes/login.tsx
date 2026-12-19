@@ -2,6 +2,7 @@ import { EyeIcon, EyeOffIcon, LockIcon, UserIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup, FieldLabel, FieldSeparator } from '@/components/ui/field';
 import {
@@ -11,7 +12,6 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
-import { toast } from '@/components/ui/toast';
 import { SITE_APP_TITLE, SITE_LOGO_URL } from '@/constants';
 
 export const handle = { name: '登录' };
@@ -55,7 +55,7 @@ export default function Page() {
     if (!canSubmit || loading) return;
     setLoading(true);
     await new Promise((r) => setTimeout(r, 300));
-    toast.add({ title: '登录成功！', type: 'success' });
+    toast.success('登录成功！');
     const redirect = new URL(window.location.href).searchParams.get('redirect');
     navigate(redirect || '/', { replace: true });
   };

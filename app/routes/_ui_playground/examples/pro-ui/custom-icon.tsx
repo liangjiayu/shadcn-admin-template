@@ -10,7 +10,7 @@ import {
   WechatIcon,
   XIcon,
 } from '@/components/custom-icon';
-import { toast } from '@/components/ui/toast';
+import { toast } from '@/components/pro-ui';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 import { ExampleCard } from '../../components/example-card';
@@ -43,11 +43,11 @@ function OverviewExample() {
     try {
       await navigator.clipboard.writeText(name);
       setCopiedName(name);
-      toast.add({ title: `已复制 ${name}`, type: 'success' });
+      toast.success(`已复制 ${name}`);
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       timerRef.current = window.setTimeout(() => setCopiedName(null), 1500);
     } catch {
-      toast.add({ title: '复制失败，请手动复制', type: 'error' });
+      toast.error('复制失败，请手动复制');
     }
   };
 

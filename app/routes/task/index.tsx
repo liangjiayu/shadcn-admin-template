@@ -1,9 +1,8 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
-import { ProPagination, ProTable, proConfirm } from '@/components/pro-ui';
+import { ProPagination, ProTable, proConfirm, toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
-import { toast } from '@/components/ui/toast';
 import { ModalActionType } from '@/constants';
 import { usePagination } from '@/hooks';
 import { fastAPI } from '@/services';
@@ -58,7 +57,7 @@ export default function TaskPage() {
       okVariant: 'destructive',
       onOk: async () => {
         await fastAPI.Task.deleteTask({ id: row.id });
-        toast.add({ title: '删除成功', type: 'success' });
+        toast.success('删除成功');
         refresh();
       },
     });

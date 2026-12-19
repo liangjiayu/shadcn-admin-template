@@ -135,7 +135,6 @@ export const uiLibrary = {
         { slug: 'sheet', name: 'Sheet 侧边面板', Content: lazy(() => import('./sheet')) },
         { slug: 'skeleton', name: 'Skeleton 骨架屏', Content: lazy(() => import('./skeleton')) },
         { slug: 'spinner', name: 'Spinner 加载图标', Content: lazy(() => import('./spinner')) },
-        { slug: 'toast', name: 'Toast 消息通知', Content: lazy(() => import('./toast')) },
         { slug: 'tooltip', name: 'Tooltip 文字提示', Content: lazy(() => import('./tooltip')) },
       ],
     },

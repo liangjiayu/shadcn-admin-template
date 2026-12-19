@@ -30,6 +30,11 @@ export const proUiLibrary = {
           name: 'ProConfirm 确认弹窗',
           Content: lazy(() => import('./pro-confirm')),
         },
+        {
+          slug: 'toast',
+          name: 'Toast 全局提示',
+          Content: lazy(() => import('./toast')),
+        },
       ],
     },
     {

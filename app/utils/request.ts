@@ -1,6 +1,6 @@
 import { type AxiosRequestConfig, create } from 'axios';
 
-import { toast } from '@/components/ui/toast';
+import { toast } from '@/components/pro-ui';
 
 const instance = create({
   withCredentials: true,
@@ -29,7 +29,7 @@ instance.interceptors.response.use(
   },
   (error) => {
     const serverMsg = error?.response?.data?.message;
-    toast.add({ title: serverMsg || error.message || '请求失败!', type: 'error' });
+    toast.error(serverMsg || error.message || '请求失败!');
     return Promise.reject(error);
   },
 );

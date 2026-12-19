@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -28,7 +29,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from '@/components/ui/toast';
 import { ModalActionType } from '@/constants';
 import { fastAPI } from '@/services';
 
@@ -102,7 +102,7 @@ function TaskFormDialog({
       await fastAPI.Task.createTask(values);
     }
 
-    toast.add({ title: isEdit ? '更新成功' : '创建成功', type: 'success' });
+    toast.success(isEdit ? '更新成功' : '创建成功');
     onClose();
     onFinish?.();
   }
