@@ -336,34 +336,34 @@ function DropdownMenuAvatarExample() {
 export default function DropdownMenuExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <DropdownMenuBasicExample />
       </ExampleCard>
-      <ExampleCard id="submenu" title="子菜单">
+      <ExampleCard title="子菜单">
         <DropdownMenuSubmenuExample />
       </ExampleCard>
-      <ExampleCard id="shortcuts" title="快捷键">
+      <ExampleCard title="快捷键">
         <DropdownMenuShortcutsExample />
       </ExampleCard>
-      <ExampleCard id="icons" title="图标">
+      <ExampleCard title="图标">
         <DropdownMenuIconsExample />
       </ExampleCard>
-      <ExampleCard id="checkboxes" title="复选项">
+      <ExampleCard title="复选项">
         <DropdownMenuCheckboxesExample />
       </ExampleCard>
-      <ExampleCard id="checkboxes-icons" title="图标复选项">
+      <ExampleCard title="图标复选项">
         <DropdownMenuCheckboxesIconsExample />
       </ExampleCard>
-      <ExampleCard id="radio-group" title="单选组">
+      <ExampleCard title="单选组">
         <DropdownMenuRadioGroupExample />
       </ExampleCard>
-      <ExampleCard id="radio-icons" title="图标单选项">
+      <ExampleCard title="图标单选项">
         <DropdownMenuRadioIconsExample />
       </ExampleCard>
-      <ExampleCard id="destructive" title="危险样式">
+      <ExampleCard title="危险样式">
         <DropdownMenuDestructiveExample />
       </ExampleCard>
-      <ExampleCard id="avatar" title="头像菜单">
+      <ExampleCard title="头像菜单">
         <DropdownMenuAvatarExample />
       </ExampleCard>
     </div>

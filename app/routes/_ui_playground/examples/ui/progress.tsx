@@ -42,13 +42,13 @@ function ProgressControlledExample() {
 export default function ProgressExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ProgressDemoExample />
       </ExampleCard>
-      <ExampleCard id="label" title="标签">
+      <ExampleCard title="标签">
         <ProgressLabelExample />
       </ExampleCard>
-      <ExampleCard id="controlled" title="受控状态">
+      <ExampleCard title="受控状态">
         <ProgressControlledExample />
       </ExampleCard>
     </div>

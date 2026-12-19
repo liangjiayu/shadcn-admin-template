@@ -74,19 +74,19 @@ function BadgeCustomColorsExample() {
 export default function BadgeExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="variants" title="样式变体">
+      <ExampleCard title="样式变体">
         <BadgeVariantsExample />
       </ExampleCard>
-      <ExampleCard id="with-icon" title="图标">
+      <ExampleCard title="图标">
         <BadgeWithIconExample />
       </ExampleCard>
-      <ExampleCard id="with-spinner" title="加载图标">
+      <ExampleCard title="加载图标">
         <BadgeWithSpinnerExample />
       </ExampleCard>
-      <ExampleCard id="link" title="链接">
+      <ExampleCard title="链接">
         <BadgeLinkExample />
       </ExampleCard>
-      <ExampleCard id="custom-colors" title="自定义颜色">
+      <ExampleCard title="自定义颜色">
         <BadgeCustomColorsExample />
       </ExampleCard>
     </div>

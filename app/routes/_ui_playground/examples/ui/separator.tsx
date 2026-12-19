@@ -72,16 +72,16 @@ function SeparatorListExample() {
 export default function SeparatorExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SeparatorDemoExample />
       </ExampleCard>
-      <ExampleCard id="vertical" title="垂直排列">
+      <ExampleCard title="垂直排列">
         <SeparatorVerticalExample />
       </ExampleCard>
-      <ExampleCard id="menu" title="菜单">
+      <ExampleCard title="菜单">
         <SeparatorMenuExample />
       </ExampleCard>
-      <ExampleCard id="list" title="列表">
+      <ExampleCard title="列表">
         <SeparatorListExample />
       </ExampleCard>
     </div>

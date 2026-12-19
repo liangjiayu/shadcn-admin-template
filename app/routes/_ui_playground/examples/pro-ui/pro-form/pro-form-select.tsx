@@ -1,12 +1,12 @@
 import { ProFormSelect } from '@/components/pro-form';
 
-import { ExampleCard } from '../../components/example-card';
-import { FormExample } from '../../components/pro-form-example';
+import { ExampleCard } from '../../../components/example-card';
+import { FormExample } from './pro-form-example';
 
 export default function ProFormSelectExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法" description="单选默认支持清空，清空后提交 null。">
+      <ExampleCard title="基础用法" description="单选默认支持清空，清空后提交 null。">
         <FormExample defaultValues={{ role: null as string | null }}>
           <ProFormSelect
             name="role"
@@ -19,11 +19,7 @@ export default function ProFormSelectExamples() {
           />
         </FormExample>
       </ExampleCard>
-      <ExampleCard
-        id="multiple"
-        title="多选"
-        description="使用 multiple 选择多个值；清空后提交空数组。"
-      >
+      <ExampleCard title="多选" description="使用 multiple 选择多个值；清空后提交空数组。">
         <FormExample defaultValues={{ roles: ['viewer'] }}>
           <ProFormSelect
             name="roles"
@@ -38,7 +34,6 @@ export default function ProFormSelectExamples() {
         </FormExample>
       </ExampleCard>
       <ExampleCard
-        id="numeric"
         title="数字选项与禁用选项"
         description="选项值保持数字类型；allowClear=false 隐藏清空按钮。"
       >

@@ -158,28 +158,28 @@ function AvatarDropdownExample() {
 export default function AvatarExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <AvatarBasicExample />
       </ExampleCard>
-      <ExampleCard id="badge" title="徽章">
+      <ExampleCard title="徽章">
         <AvatarBadgeExample />
       </ExampleCard>
-      <ExampleCard id="badge-with-icon" title="图标徽章">
+      <ExampleCard title="图标徽章">
         <AvatarBadgeWithIconExample />
       </ExampleCard>
-      <ExampleCard id="avatar-group" title="头像组">
+      <ExampleCard title="头像组">
         <AvatarAvatarGroupExample />
       </ExampleCard>
-      <ExampleCard id="avatar-group-count" title="头像组计数">
+      <ExampleCard title="头像组计数">
         <AvatarAvatarGroupCountExample />
       </ExampleCard>
-      <ExampleCard id="avatar-group-with-icon" title="图标计数">
+      <ExampleCard title="图标计数">
         <AvatarAvatarGroupWithIconExample />
       </ExampleCard>
-      <ExampleCard id="sizes" title="尺寸">
+      <ExampleCard title="尺寸">
         <AvatarSizesExample />
       </ExampleCard>
-      <ExampleCard id="dropdown" title="下拉菜单">
+      <ExampleCard title="下拉菜单">
         <AvatarDropdownExample />
       </ExampleCard>
     </div>

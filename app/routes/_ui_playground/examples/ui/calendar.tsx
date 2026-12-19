@@ -268,34 +268,34 @@ function CalendarWithTimezoneExample() {
 export default function CalendarExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <CalendarDemoExample />
       </ExampleCard>
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <CalendarBasicExample />
       </ExampleCard>
-      <ExampleCard id="range-calendar" title="日期范围">
+      <ExampleCard title="日期范围">
         <CalendarRangeCalendarExample />
       </ExampleCard>
-      <ExampleCard id="month-and-year-selector" title="月份与年份选择">
+      <ExampleCard title="月份与年份选择">
         <CalendarMonthAndYearSelectorExample />
       </ExampleCard>
-      <ExampleCard id="presets" title="快捷预设">
+      <ExampleCard title="快捷预设">
         <CalendarWithPresetsExample />
       </ExampleCard>
-      <ExampleCard id="date-and-time" title="日期与时间选择">
+      <ExampleCard title="日期与时间选择">
         <CalendarWithTimeExample />
       </ExampleCard>
-      <ExampleCard id="timezone" title="时区支持">
+      <ExampleCard title="时区支持">
         <CalendarWithTimezoneExample />
       </ExampleCard>
-      <ExampleCard id="booked-dates" title="已预订日期">
+      <ExampleCard title="已预订日期">
         <CalendarBookedDatesExample />
       </ExampleCard>
-      <ExampleCard id="custom-cell-size" title="自定义单元格">
+      <ExampleCard title="自定义单元格">
         <CalendarCustomCellSizeExample />
       </ExampleCard>
-      <ExampleCard id="week-numbers" title="周数">
+      <ExampleCard title="周数">
         <CalendarWeekNumbersExample />
       </ExampleCard>
     </div>

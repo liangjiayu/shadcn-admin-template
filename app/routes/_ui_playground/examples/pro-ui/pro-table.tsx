@@ -274,7 +274,6 @@ export default function ProTableExamples() {
   return (
     <div className="space-y-6">
       <ExampleCard
-        id="basic"
         title="基础用法"
         description="基于 TanStack ColumnDef，通过 column.meta 配置列对齐与超长省略。"
       >
@@ -282,7 +281,6 @@ export default function ProTableExamples() {
       </ExampleCard>
 
       <ExampleCard
-        id="selection"
         title="行选择"
         description="采用 TanStack rowSelection 状态模型，支持多选、单选及行禁用（停用成员不可选）。"
       >
@@ -290,7 +288,6 @@ export default function ProTableExamples() {
       </ExampleCard>
 
       <ExampleCard
-        id="pinning-scroll"
         title="固定列与固定表头"
         description="通过 columnPinning 固定左右列，配合 scroll 实现横向/纵向滚动与边缘阴影。"
       >
@@ -298,7 +295,6 @@ export default function ProTableExamples() {
       </ExampleCard>
 
       <ExampleCard
-        id="appearance"
         title="外观与交互"
         description="支持 size 密度切换、bordered 边框、loading 遮罩及 onRow 行事件。"
       >

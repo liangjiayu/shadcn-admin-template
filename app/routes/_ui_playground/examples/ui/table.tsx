@@ -252,13 +252,13 @@ function TableActionsExample() {
 export default function TableExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <TableDemoExample />
       </ExampleCard>
-      <ExampleCard id="footer" title="汇总行">
+      <ExampleCard title="汇总行">
         <TableFooterExample />
       </ExampleCard>
-      <ExampleCard id="actions" title="操作">
+      <ExampleCard title="操作">
         <TableActionsExample />
       </ExampleCard>
     </div>

@@ -1,5 +1,6 @@
 import { CircleAlertIcon, CircleCheckIcon, CircleDashedIcon } from 'lucide-react';
 import * as React from 'react';
+import { Link } from 'react-router';
 
 import {
   NavigationMenu,
@@ -12,6 +13,7 @@ import {
 } from '@/components/ui/navigation-menu';
 
 import { ExampleCard } from '../../components/example-card';
+import { componentPath, defaultComponentPath } from '../../registry';
 
 const componentsDemo: {
   title: string;
@@ -20,32 +22,32 @@ const componentsDemo: {
 }[] = [
   {
     title: '确认对话框',
-    href: '/_ui_playground/ui/alert-dialog',
+    href: componentPath('ui', 'alert-dialog'),
     description: '使用重要内容提示用户，并等待用户明确回应的模态对话框。',
   },
   {
     title: '悬浮卡片',
-    href: '/_ui_playground/ui/hover-card',
+    href: componentPath('ui', 'hover-card'),
     description: '预览链接中的补充内容。',
   },
   {
     title: '进度条',
-    href: '/_ui_playground/ui/progress',
+    href: componentPath('ui', 'progress'),
     description: '通过进度条等指示器展示任务完成进度。',
   },
   {
     title: '滚动区域',
-    href: '/_ui_playground/ui/scroll-area',
+    href: componentPath('ui', 'scroll-area'),
     description: '在视觉或语义上分隔内容。',
   },
   {
     title: '页签',
-    href: '/_ui_playground/ui/tabs',
+    href: componentPath('ui', 'tabs'),
     description: '使用页签将内容分组，每次显示一个面板。',
   },
   {
     title: '文字提示',
-    href: '/_ui_playground/ui/tooltip',
+    href: componentPath('ui', 'tooltip'),
     description: '元素获得键盘焦点或鼠标悬停时，显示相关信息的浮层。',
   },
 ];
@@ -57,7 +59,7 @@ function NavigationMenuDemoExample() {
           <NavigationMenuTrigger>开始使用</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="w-96">
-              <ListItemDemo href="/_ui_playground" title="介绍">
+              <ListItemDemo href={defaultComponentPath} title="介绍">
                 使用 Tailwind CSS 构建的可复用组件。
               </ListItemDemo>
               <ListItemDemo href="https://ui.shadcn.com/docs/installation" title="安装">
@@ -104,7 +106,7 @@ function NavigationMenuDemoExample() {
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink
-            render={<a href="/_ui_playground" />}
+            render={<Link to={defaultComponentPath} />}
             className={navigationMenuTriggerStyle()}
           >
             文档
@@ -122,9 +124,18 @@ function ListItemDemo({
 }: React.ComponentPropsWithoutRef<'li'> & {
   href: string;
 }) {
+  const isExternal = href.startsWith('http');
   return (
     <li {...props}>
-      <NavigationMenuLink render={<a href={href} />}>
+      <NavigationMenuLink
+        render={
+          isExternal ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" />
+          ) : (
+            <Link to={href} />
+          )
+        }
+      >
         <div className="flex flex-col gap-1 text-sm">
           <div className="leading-none font-medium">{title}</div>
           <div className="line-clamp-2 text-muted-foreground">{children}</div>
@@ -140,7 +151,7 @@ function NavigationMenuLinkComponentExample() {
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuLink
-            render={<a href="/_ui_playground" />}
+            render={<Link to={defaultComponentPath} />}
             className={navigationMenuTriggerStyle()}
           >
             文档
@@ -154,10 +165,10 @@ function NavigationMenuLinkComponentExample() {
 export default function NavigationMenuExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <NavigationMenuDemoExample />
       </ExampleCard>
-      <ExampleCard id="link-component" title="链接组件">
+      <ExampleCard title="链接组件">
         <NavigationMenuLinkComponentExample />
       </ExampleCard>
     </div>

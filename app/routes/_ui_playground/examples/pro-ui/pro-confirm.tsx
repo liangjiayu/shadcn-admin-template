@@ -29,11 +29,7 @@ function BasicExample() {
 export default function ProConfirmExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard
-        id="basic"
-        title="基础用法"
-        description="打开确认弹窗，查看确认或取消的操作结果。"
-      >
+      <ExampleCard title="基础用法" description="打开确认弹窗，查看确认或取消的操作结果。">
         <BasicExample />
       </ExampleCard>
     </div>

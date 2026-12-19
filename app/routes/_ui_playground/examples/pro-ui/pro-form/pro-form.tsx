@@ -14,8 +14,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-import { ExampleCard } from '../../components/example-card';
-import { FormActions, FormExample, FormResult } from '../../components/pro-form-example';
+import { ExampleCard } from '../../../components/example-card';
+import { FormActions, FormExample, FormResult } from './pro-form-example';
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, '姓名至少 2 个字符'),
@@ -231,35 +231,30 @@ export default function ProFormExamples() {
   return (
     <div className="space-y-6">
       <ExampleCard
-        id="basic"
         title="基础用法与校验"
         description="ProForm 提供表单上下文，结合 Zod 校验；提交查看结果，重置恢复初始值。"
       >
         <BasicExample />
       </ExampleCard>
       <ExampleCard
-        id="layout"
         title="表单布局"
         description="切换 vertical、horizontal、inline 布局，已填写的字段值会保留；水平布局在窄屏下自动堆叠。"
       >
         <LayoutExample />
       </ExampleCard>
       <ExampleCard
-        id="group"
         title="ProFormGroup 字段分组"
         description="使用标题、说明和列数组织相关字段，可统一禁用分组。"
       >
         <GroupExample />
       </ExampleCard>
       <ExampleCard
-        id="custom-field"
         title="ProFormField 自定义字段"
         description="通过 render 为自定义控件绑定字段值、事件、校验及无障碍属性。"
       >
         <CustomFieldExample />
       </ExampleCard>
       <ExampleCard
-        id="linked"
         title="条件字段、禁用与异步提交"
         description="通过 useWatch 联动字段和 shouldUnregister 移除卸载字段。模拟提交耗时 1 秒，期间自动禁用表单并防止重复提交。"
       >

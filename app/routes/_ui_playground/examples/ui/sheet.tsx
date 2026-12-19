@@ -96,13 +96,13 @@ function SheetNoCloseButtonExample() {
 export default function SheetExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SheetDemoExample />
       </ExampleCard>
-      <ExampleCard id="side" title="方向">
+      <ExampleCard title="方向">
         <SheetSideExample />
       </ExampleCard>
-      <ExampleCard id="no-close-button" title="隐藏关闭按钮">
+      <ExampleCard title="隐藏关闭按钮">
         <SheetNoCloseButtonExample />
       </ExampleCard>
     </div>

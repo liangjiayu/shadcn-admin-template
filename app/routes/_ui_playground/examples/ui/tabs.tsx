@@ -121,19 +121,19 @@ function TabsIconsExample() {
 export default function TabsExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <TabsDemoExample />
       </ExampleCard>
-      <ExampleCard id="line" title="线条样式">
+      <ExampleCard title="线条样式">
         <TabsLineExample />
       </ExampleCard>
-      <ExampleCard id="vertical" title="垂直排列">
+      <ExampleCard title="垂直排列">
         <TabsVerticalExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <TabsDisabledExample />
       </ExampleCard>
-      <ExampleCard id="icons" title="图标">
+      <ExampleCard title="图标">
         <TabsIconsExample />
       </ExampleCard>
     </div>

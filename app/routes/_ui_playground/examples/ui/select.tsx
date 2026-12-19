@@ -289,22 +289,22 @@ function SelectInvalidExample() {
 export default function SelectExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SelectDemoExample />
       </ExampleCard>
-      <ExampleCard id="align-item-with-trigger" title="选项对齐触发器">
+      <ExampleCard title="选项对齐触发器">
         <SelectAlignItemWithTriggerExample />
       </ExampleCard>
-      <ExampleCard id="groups" title="分组">
+      <ExampleCard title="分组">
         <SelectGroupsExample />
       </ExampleCard>
-      <ExampleCard id="scrollable" title="滚动列表">
+      <ExampleCard title="滚动列表">
         <SelectScrollableExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <SelectDisabledExample />
       </ExampleCard>
-      <ExampleCard id="invalid" title="无效状态">
+      <ExampleCard title="无效状态">
         <SelectInvalidExample />
       </ExampleCard>
     </div>

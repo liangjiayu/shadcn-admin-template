@@ -27,7 +27,7 @@ function BasicExample() {
 export default function ProPaginationExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法" description="切换页码和每页条数，查看分页状态。">
+      <ExampleCard title="基础用法" description="切换页码和每页条数，查看分页状态。">
         <BasicExample />
       </ExampleCard>
     </div>

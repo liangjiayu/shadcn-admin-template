@@ -96,16 +96,16 @@ function DrawerSnapPointsExample() {
 export default function DrawerExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="position" title="位置">
+      <ExampleCard title="位置">
         <DrawerPositionExample />
       </ExampleCard>
-      <ExampleCard id="swipe-handle" title="拖动手柄">
+      <ExampleCard title="拖动手柄">
         <DrawerSwipeHandleExample />
       </ExampleCard>
-      <ExampleCard id="non-modal" title="非模态">
+      <ExampleCard title="非模态">
         <DrawerNonModalExample />
       </ExampleCard>
-      <ExampleCard id="snap-points" title="吸附点">
+      <ExampleCard title="吸附点">
         <DrawerSnapPointsExample />
       </ExampleCard>
     </div>

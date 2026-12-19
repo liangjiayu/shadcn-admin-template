@@ -136,19 +136,19 @@ function DialogScrollableContentExample() {
 export default function DialogExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <DialogDemoExample />
       </ExampleCard>
-      <ExampleCard id="custom-close-button" title="自定义关闭按钮">
+      <ExampleCard title="自定义关闭按钮">
         <DialogCustomCloseButtonExample />
       </ExampleCard>
-      <ExampleCard id="no-close-button" title="隐藏关闭按钮">
+      <ExampleCard title="隐藏关闭按钮">
         <DialogNoCloseButtonExample />
       </ExampleCard>
-      <ExampleCard id="sticky-footer" title="固定页脚">
+      <ExampleCard title="固定页脚">
         <DialogStickyFooterExample />
       </ExampleCard>
-      <ExampleCard id="scrollable-content" title="滚动内容">
+      <ExampleCard title="滚动内容">
         <DialogScrollableContentExample />
       </ExampleCard>
     </div>

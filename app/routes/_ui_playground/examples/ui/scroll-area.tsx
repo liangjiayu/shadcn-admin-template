@@ -22,11 +22,12 @@ function ScrollAreaDemoExample() {
   );
 }
 
-export interface ArtworkHorizontal {
+type ArtworkHorizontal = {
   artist: string;
   art: string;
-}
-export const worksHorizontal: ArtworkHorizontal[] = [
+};
+
+const worksHorizontal: ArtworkHorizontal[] = [
   {
     artist: 'Ornella Binni',
     art: 'https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80',
@@ -69,10 +70,10 @@ function ScrollAreaHorizontalExample() {
 export default function ScrollAreaExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ScrollAreaDemoExample />
       </ExampleCard>
-      <ExampleCard id="horizontal" title="水平滚动">
+      <ExampleCard title="水平滚动">
         <ScrollAreaHorizontalExample />
       </ExampleCard>
     </div>

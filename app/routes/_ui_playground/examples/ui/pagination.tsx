@@ -110,13 +110,13 @@ function PaginationIconsOnlyExample() {
 export default function PaginationExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <PaginationDemoExample />
       </ExampleCard>
-      <ExampleCard id="simple" title="简单分页">
+      <ExampleCard title="简单分页">
         <PaginationSimpleExample />
       </ExampleCard>
-      <ExampleCard id="icons-only" title="纯图标">
+      <ExampleCard title="纯图标">
         <PaginationIconsOnlyExample />
       </ExampleCard>
     </div>

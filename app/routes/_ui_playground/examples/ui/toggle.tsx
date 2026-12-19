@@ -69,19 +69,19 @@ function ToggleDisabledExample() {
 export default function ToggleExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ToggleDemoExample />
       </ExampleCard>
-      <ExampleCard id="outline" title="描边">
+      <ExampleCard title="描边">
         <ToggleOutlineExample />
       </ExampleCard>
-      <ExampleCard id="with-text" title="带文字">
+      <ExampleCard title="带文字">
         <ToggleWithTextExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <ToggleSizeExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <ToggleDisabledExample />
       </ExampleCard>
     </div>

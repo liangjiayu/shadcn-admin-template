@@ -235,43 +235,43 @@ function InputFormExample() {
 export default function InputExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <InputBasicExample />
       </ExampleCard>
-      <ExampleCard id="field" title="字段">
+      <ExampleCard title="字段">
         <InputFieldExample />
       </ExampleCard>
-      <ExampleCard id="field-group" title="字段分组">
+      <ExampleCard title="字段分组">
         <InputFieldGroupExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <InputDisabledExample />
       </ExampleCard>
-      <ExampleCard id="invalid" title="无效状态">
+      <ExampleCard title="无效状态">
         <InputInvalidExample />
       </ExampleCard>
-      <ExampleCard id="file" title="文件">
+      <ExampleCard title="文件">
         <InputFileExample />
       </ExampleCard>
-      <ExampleCard id="inline" title="行内布局">
+      <ExampleCard title="行内布局">
         <InputInlineExample />
       </ExampleCard>
-      <ExampleCard id="grid" title="网格布局">
+      <ExampleCard title="网格布局">
         <InputGridExample />
       </ExampleCard>
-      <ExampleCard id="required" title="必填">
+      <ExampleCard title="必填">
         <InputRequiredExample />
       </ExampleCard>
-      <ExampleCard id="badge" title="徽章">
+      <ExampleCard title="徽章">
         <InputBadgeExample />
       </ExampleCard>
-      <ExampleCard id="input-group" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <InputInputGroupExample />
       </ExampleCard>
-      <ExampleCard id="button-group" title="按钮组">
+      <ExampleCard title="按钮组">
         <InputButtonGroupExample />
       </ExampleCard>
-      <ExampleCard id="form" title="表单">
+      <ExampleCard title="表单">
         <InputFormExample />
       </ExampleCard>
     </div>

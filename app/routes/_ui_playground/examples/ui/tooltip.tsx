@@ -67,16 +67,16 @@ function TooltipDisabledButtonExample() {
 export default function TooltipExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <TooltipDemoExample />
       </ExampleCard>
-      <ExampleCard id="side" title="方向">
+      <ExampleCard title="方向">
         <TooltipSideExample />
       </ExampleCard>
-      <ExampleCard id="with-keyboard-shortcut" title="快捷键">
+      <ExampleCard title="快捷键">
         <TooltipWithKeyboardShortcutExample />
       </ExampleCard>
-      <ExampleCard id="disabled-button" title="禁用按钮">
+      <ExampleCard title="禁用按钮">
         <TooltipDisabledButtonExample />
       </ExampleCard>
     </div>

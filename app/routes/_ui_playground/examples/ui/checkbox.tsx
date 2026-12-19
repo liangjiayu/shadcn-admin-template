@@ -247,25 +247,25 @@ function CheckboxInTableExample() {
 export default function CheckboxExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <CheckboxDemoExample />
       </ExampleCard>
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <CheckboxBasicExample />
       </ExampleCard>
-      <ExampleCard id="description" title="说明">
+      <ExampleCard title="说明">
         <CheckboxDescriptionExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <CheckboxDisabledExample />
       </ExampleCard>
-      <ExampleCard id="group" title="分组">
+      <ExampleCard title="分组">
         <CheckboxGroupExample />
       </ExampleCard>
-      <ExampleCard id="table" title="表格多选">
+      <ExampleCard title="表格多选">
         <CheckboxInTableExample />
       </ExampleCard>
-      <ExampleCard id="invalid-state" title="无效状态">
+      <ExampleCard title="无效状态">
         <CheckboxInvalidStateExample />
       </ExampleCard>
     </div>

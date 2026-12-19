@@ -96,22 +96,22 @@ function SwitchSizeExample() {
 export default function SwitchExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SwitchDemoExample />
       </ExampleCard>
-      <ExampleCard id="description" title="说明">
+      <ExampleCard title="说明">
         <SwitchDescriptionExample />
       </ExampleCard>
-      <ExampleCard id="choice-card" title="选项卡片">
+      <ExampleCard title="选项卡片">
         <SwitchChoiceCardExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <SwitchDisabledExample />
       </ExampleCard>
-      <ExampleCard id="invalid" title="无效状态">
+      <ExampleCard title="无效状态">
         <SwitchInvalidExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <SwitchSizeExample />
       </ExampleCard>
     </div>

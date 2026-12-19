@@ -402,34 +402,34 @@ function ItemDropdownExample() {
 export default function ItemExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ItemDemoExample />
       </ExampleCard>
-      <ExampleCard id="variant" title="样式变体">
+      <ExampleCard title="样式变体">
         <ItemVariantExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <ItemSizeExample />
       </ExampleCard>
-      <ExampleCard id="icon" title="图标">
+      <ExampleCard title="图标">
         <ItemIconExample />
       </ExampleCard>
-      <ExampleCard id="avatar" title="头像">
+      <ExampleCard title="头像">
         <ItemAvatarExample />
       </ExampleCard>
-      <ExampleCard id="image" title="图片">
+      <ExampleCard title="图片">
         <ItemImageExample />
       </ExampleCard>
-      <ExampleCard id="group" title="分组">
+      <ExampleCard title="分组">
         <ItemGroupExample />
       </ExampleCard>
-      <ExampleCard id="header" title="头部">
+      <ExampleCard title="头部">
         <ItemHeaderExample />
       </ExampleCard>
-      <ExampleCard id="link" title="链接">
+      <ExampleCard title="链接">
         <ItemLinkExample />
       </ExampleCard>
-      <ExampleCard id="dropdown" title="下拉菜单">
+      <ExampleCard title="下拉菜单">
         <ItemDropdownExample />
       </ExampleCard>
     </div>

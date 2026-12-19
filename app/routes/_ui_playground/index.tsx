@@ -1,6 +1,6 @@
 import { replace } from 'react-router';
 
-import { defaultComponentPath } from './navigation';
+import { defaultComponentPath } from './registry';
 
 export function clientLoader() {
   return replace(defaultComponentPath);

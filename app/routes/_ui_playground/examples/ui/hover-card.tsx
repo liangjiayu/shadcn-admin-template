@@ -46,10 +46,10 @@ function HoverCardSidesExample() {
 export default function HoverCardExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <HoverCardBasicExample />
       </ExampleCard>
-      <ExampleCard id="sides" title="方向">
+      <ExampleCard title="方向">
         <HoverCardSidesExample />
       </ExampleCard>
     </div>

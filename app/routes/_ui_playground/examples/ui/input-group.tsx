@@ -358,37 +358,37 @@ function InputGroupDropdownExample() {
 export default function InputGroupExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <InputGroupDemoExample />
       </ExampleCard>
-      <ExampleCard id="inline-start" title="行内起始位置">
+      <ExampleCard title="行内起始位置">
         <InputGroupInlineStartExample />
       </ExampleCard>
-      <ExampleCard id="inline-end" title="行内末尾位置">
+      <ExampleCard title="行内末尾位置">
         <InputGroupInlineEndExample />
       </ExampleCard>
-      <ExampleCard id="block-start" title="上方位置">
+      <ExampleCard title="上方位置">
         <InputGroupBlockStartExample />
       </ExampleCard>
-      <ExampleCard id="block-end" title="下方位置">
+      <ExampleCard title="下方位置">
         <InputGroupBlockEndExample />
       </ExampleCard>
-      <ExampleCard id="icon" title="图标">
+      <ExampleCard title="图标">
         <InputGroupIconExample />
       </ExampleCard>
-      <ExampleCard id="text" title="文本">
+      <ExampleCard title="文本">
         <InputGroupTextExample />
       </ExampleCard>
-      <ExampleCard id="kbd" title="快捷键">
+      <ExampleCard title="快捷键">
         <InputGroupKbdExample />
       </ExampleCard>
-      <ExampleCard id="dropdown" title="下拉菜单">
+      <ExampleCard title="下拉菜单">
         <InputGroupDropdownExample />
       </ExampleCard>
-      <ExampleCard id="spinner" title="加载状态">
+      <ExampleCard title="加载状态">
         <InputGroupSpinnerExample />
       </ExampleCard>
-      <ExampleCard id="textarea" title="多行输入">
+      <ExampleCard title="多行输入">
         <InputGroupTextareaExample />
       </ExampleCard>
     </div>

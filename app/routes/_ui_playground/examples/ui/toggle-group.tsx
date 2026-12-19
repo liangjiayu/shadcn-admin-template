@@ -177,25 +177,25 @@ function ToggleGroupCustomExample() {
 export default function ToggleGroupExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ToggleGroupDemoExample />
       </ExampleCard>
-      <ExampleCard id="outline" title="描边">
+      <ExampleCard title="描边">
         <ToggleGroupOutlineExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <ToggleGroupSizeExample />
       </ExampleCard>
-      <ExampleCard id="spacing" title="间距">
+      <ExampleCard title="间距">
         <ToggleGroupSpacingExample />
       </ExampleCard>
-      <ExampleCard id="vertical" title="垂直排列">
+      <ExampleCard title="垂直排列">
         <ToggleGroupVerticalExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <ToggleGroupDisabledExample />
       </ExampleCard>
-      <ExampleCard id="custom" title="自定义样式">
+      <ExampleCard title="自定义样式">
         <ToggleGroupCustomExample />
       </ExampleCard>
     </div>

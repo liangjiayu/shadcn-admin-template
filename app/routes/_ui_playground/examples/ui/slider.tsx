@@ -57,22 +57,22 @@ function SliderDisabledExample() {
 export default function SliderExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SliderDemoExample />
       </ExampleCard>
-      <ExampleCard id="range" title="范围">
+      <ExampleCard title="范围">
         <SliderRangeExample />
       </ExampleCard>
-      <ExampleCard id="multiple-thumbs" title="多个滑块">
+      <ExampleCard title="多个滑块">
         <SliderMultipleThumbsExample />
       </ExampleCard>
-      <ExampleCard id="vertical" title="垂直排列">
+      <ExampleCard title="垂直排列">
         <SliderVerticalExample />
       </ExampleCard>
-      <ExampleCard id="controlled" title="受控状态">
+      <ExampleCard title="受控状态">
         <SliderControlledExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <SliderDisabledExample />
       </ExampleCard>
     </div>

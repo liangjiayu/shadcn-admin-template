@@ -73,28 +73,19 @@ function CustomColorsExample() {
 export default function AlertExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览" description="使用图标、标题和描述展示需要关注的信息。">
+      <ExampleCard title="总览" description="使用图标、标题和描述展示需要关注的信息。">
         <DemoExample />
       </ExampleCard>
-      <ExampleCard id="basic" title="基础提示" description="包含图标、标题和描述的基础提示。">
+      <ExampleCard title="基础提示" description="包含图标、标题和描述的基础提示。">
         <BasicExample />
       </ExampleCard>
-      <ExampleCard
-        id="destructive"
-        title="错误提示"
-        description="使用 destructive 变体展示错误信息。"
-      >
+      <ExampleCard title="错误提示" description="使用 destructive 变体展示错误信息。">
         <DestructiveExample />
       </ExampleCard>
-      <ExampleCard
-        id="action"
-        title="操作按钮"
-        description="通过 AlertAction 在提示右上角放置操作按钮。"
-      >
+      <ExampleCard title="操作按钮" description="通过 AlertAction 在提示右上角放置操作按钮。">
         <ActionExample />
       </ExampleCard>
       <ExampleCard
-        id="custom-colors"
         title="自定义颜色"
         description="通过自定义样式展示适配浅色和深色主题的警告提示。"
       >

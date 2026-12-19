@@ -155,25 +155,25 @@ function SpinnerEmptyExample() {
 export default function SpinnerExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SpinnerDemoExample />
       </ExampleCard>
-      <ExampleCard id="customization" title="自定义图标">
+      <ExampleCard title="自定义图标">
         <SpinnerCustomizationExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <SpinnerSizeExample />
       </ExampleCard>
-      <ExampleCard id="button" title="按钮">
+      <ExampleCard title="按钮">
         <SpinnerButtonExample />
       </ExampleCard>
-      <ExampleCard id="badge" title="徽章">
+      <ExampleCard title="徽章">
         <SpinnerBadgeExample />
       </ExampleCard>
-      <ExampleCard id="input-group" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <SpinnerInputGroupExample />
       </ExampleCard>
-      <ExampleCard id="empty" title="空状态">
+      <ExampleCard title="空状态">
         <SpinnerEmptyExample />
       </ExampleCard>
     </div>

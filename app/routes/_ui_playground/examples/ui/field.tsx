@@ -468,40 +468,40 @@ function FieldResponsiveExample() {
 export default function FieldExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <FieldDemoExample />
       </ExampleCard>
-      <ExampleCard id="input" title="输入框">
+      <ExampleCard title="输入框">
         <FieldInputExample />
       </ExampleCard>
-      <ExampleCard id="textarea" title="多行输入">
+      <ExampleCard title="多行输入">
         <FieldTextareaExample />
       </ExampleCard>
-      <ExampleCard id="select" title="选择器">
+      <ExampleCard title="选择器">
         <FieldSelectExample />
       </ExampleCard>
-      <ExampleCard id="slider" title="滑块">
+      <ExampleCard title="滑块">
         <FieldSliderExample />
       </ExampleCard>
-      <ExampleCard id="fieldset" title="字段集">
+      <ExampleCard title="字段集">
         <FieldFieldsetExample />
       </ExampleCard>
-      <ExampleCard id="checkbox" title="复选框">
+      <ExampleCard title="复选框">
         <FieldCheckboxExample />
       </ExampleCard>
-      <ExampleCard id="radio" title="单选项">
+      <ExampleCard title="单选项">
         <FieldRadioExample />
       </ExampleCard>
-      <ExampleCard id="switch" title="开关">
+      <ExampleCard title="开关">
         <FieldSwitchExample />
       </ExampleCard>
-      <ExampleCard id="choice-card" title="选项卡片">
+      <ExampleCard title="选项卡片">
         <FieldChoiceCardExample />
       </ExampleCard>
-      <ExampleCard id="field-group" title="字段分组">
+      <ExampleCard title="字段分组">
         <FieldFieldGroupExample />
       </ExampleCard>
-      <ExampleCard id="responsive" title="响应式布局">
+      <ExampleCard title="响应式布局">
         <FieldResponsiveExample />
       </ExampleCard>
     </div>

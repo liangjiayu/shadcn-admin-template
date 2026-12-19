@@ -143,43 +143,43 @@ function ButtonAsLinkExample() {
 export default function ButtonExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ButtonDemoExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <ButtonSizeExample />
       </ExampleCard>
-      <ExampleCard id="default" title="默认样式">
+      <ExampleCard title="默认样式">
         <ButtonDefaultExample />
       </ExampleCard>
-      <ExampleCard id="outline" title="描边">
+      <ExampleCard title="描边">
         <ButtonOutlineExample />
       </ExampleCard>
-      <ExampleCard id="secondary" title="次要样式">
+      <ExampleCard title="次要样式">
         <ButtonSecondaryExample />
       </ExampleCard>
-      <ExampleCard id="ghost" title="轻量样式">
+      <ExampleCard title="轻量样式">
         <ButtonGhostExample />
       </ExampleCard>
-      <ExampleCard id="destructive" title="危险样式">
+      <ExampleCard title="危险样式">
         <ButtonDestructiveExample />
       </ExampleCard>
-      <ExampleCard id="link" title="链接">
+      <ExampleCard title="链接">
         <ButtonLinkExample />
       </ExampleCard>
-      <ExampleCard id="icon" title="图标">
+      <ExampleCard title="图标">
         <ButtonIconExample />
       </ExampleCard>
-      <ExampleCard id="with-icon" title="带图标">
+      <ExampleCard title="带图标">
         <ButtonWithIconExample />
       </ExampleCard>
-      <ExampleCard id="rounded" title="圆角">
+      <ExampleCard title="圆角">
         <ButtonRoundedExample />
       </ExampleCard>
-      <ExampleCard id="spinner" title="加载状态">
+      <ExampleCard title="加载状态">
         <ButtonSpinnerExample />
       </ExampleCard>
-      <ExampleCard id="as-link" title="渲染为链接">
+      <ExampleCard title="渲染为链接">
         <ButtonAsLinkExample />
       </ExampleCard>
     </div>

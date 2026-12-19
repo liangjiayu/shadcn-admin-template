@@ -230,19 +230,19 @@ function CardImageExample() {
 export default function CardExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <CardDemoExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <CardSizeExample />
       </ExampleCard>
-      <ExampleCard id="spacing" title="间距">
+      <ExampleCard title="间距">
         <CardSpacingExample />
       </ExampleCard>
-      <ExampleCard id="edge-to-edge" title="通栏内容">
+      <ExampleCard title="通栏内容">
         <CardEdgeToEdgeExample />
       </ExampleCard>
-      <ExampleCard id="image" title="图片">
+      <ExampleCard title="图片">
         <CardImageExample />
       </ExampleCard>
     </div>

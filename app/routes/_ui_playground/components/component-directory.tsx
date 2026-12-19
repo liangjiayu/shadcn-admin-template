@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -10,7 +10,7 @@ import {
   libraries,
   libraryKeys,
   type PlaygroundLibrary,
-} from '../navigation';
+} from '../registry';
 
 type ComponentDirectoryProps = {
   library: PlaygroundLibrary;
@@ -21,11 +21,6 @@ export function ComponentDirectory({ library, onLibraryChange }: ComponentDirect
   const groups = libraries[library].groups;
   const { pathname } = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
-  const scrollPositions = useRef<Partial<Record<PlaygroundLibrary, number>>>({});
-
-  useEffect(() => {
-    if (navRef.current) navRef.current.scrollTop = scrollPositions.current[library] ?? 0;
-  }, [library]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -54,11 +49,7 @@ export function ComponentDirectory({ library, onLibraryChange }: ComponentDirect
         </TabsList>
       </Tabs>
       <div
-        key={library}
         ref={navRef}
-        onScroll={(event) => {
-          scrollPositions.current[library] = event.currentTarget.scrollTop;
-        }}
         className="min-h-0 flex-1 scrollbar-thin overflow-y-auto overscroll-contain"
       >
         <div className="px-2">
@@ -71,25 +62,23 @@ export function ComponentDirectory({ library, onLibraryChange }: ComponentDirect
                 {group.name}
               </div>
               <div className="space-y-0.5">
-                {group.components.map((component) => {
-                  const active =
-                    pathname.replace(/\/$/, '') === componentPath(library, component.slug);
-                  return (
-                    <Link
-                      key={component.slug}
-                      to={componentPath(library, component.slug)}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'flex h-8 items-center rounded-lg px-3 text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-                        active && 'bg-muted font-medium',
-                      )}
-                    >
-                      <span className="truncate" title={component.name}>
-                        {component.name}
-                      </span>
-                    </Link>
-                  );
-                })}
+                {group.components.map((component) => (
+                  <NavLink
+                    key={component.slug}
+                    to={componentPath(library, component.slug)}
+                    end
+                    className={({ isActive }) =>
+                      cn(
+                        'flex h-8 items-center rounded-lg px-3 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                        isActive && 'bg-muted font-medium',
+                      )
+                    }
+                  >
+                    <span className="truncate" title={component.name}>
+                      {component.name}
+                    </span>
+                  </NavLink>
+                ))}
               </div>
             </div>
           ))}

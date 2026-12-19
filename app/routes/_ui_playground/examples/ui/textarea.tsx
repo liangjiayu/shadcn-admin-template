@@ -49,19 +49,19 @@ function TextareaButtonExample() {
 export default function TextareaExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <TextareaDemoExample />
       </ExampleCard>
-      <ExampleCard id="field" title="字段">
+      <ExampleCard title="字段">
         <TextareaFieldExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <TextareaDisabledExample />
       </ExampleCard>
-      <ExampleCard id="invalid" title="无效状态">
+      <ExampleCard title="无效状态">
         <TextareaInvalidExample />
       </ExampleCard>
-      <ExampleCard id="button" title="按钮">
+      <ExampleCard title="按钮">
         <TextareaButtonExample />
       </ExampleCard>
     </div>

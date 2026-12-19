@@ -1,13 +1,12 @@
 import { ProFormDatePicker } from '@/components/pro-form';
 
-import { ExampleCard } from '../../components/example-card';
-import { FormExample } from '../../components/pro-form-example';
+import { ExampleCard } from '../../../components/example-card';
+import { FormExample } from './pro-form-example';
 
 export default function ProFormDatePickerExamples() {
   return (
     <div className="space-y-6">
       <ExampleCard
-        id="basic"
         title="基础用法"
         description="选择日期后提交 yyyy-MM-dd 字符串；支持清空，清空后为 null。"
       >
@@ -16,7 +15,6 @@ export default function ProFormDatePickerExamples() {
         </FormExample>
       </ExampleCard>
       <ExampleCard
-        id="required"
         title="禁止清空"
         description="allowClear=false 隐藏清空按钮，并禁止再次点击选中日期取消选择。"
       >
@@ -25,7 +23,6 @@ export default function ProFormDatePickerExamples() {
         </FormExample>
       </ExampleCard>
       <ExampleCard
-        id="restricted"
         title="限制可选日期"
         description="仅允许选择 2026 年 11 月的工作日，通过 calendarProps 配置日历。"
       >

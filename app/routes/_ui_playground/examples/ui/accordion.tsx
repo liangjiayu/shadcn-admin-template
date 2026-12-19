@@ -173,19 +173,19 @@ function AccordionCardExample() {
 export default function AccordionExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <AccordionBasicExample />
       </ExampleCard>
-      <ExampleCard id="multiple" title="同时展开多项">
+      <ExampleCard title="同时展开多项">
         <AccordionMultipleExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <AccordionDisabledExample />
       </ExampleCard>
-      <ExampleCard id="borders" title="边框">
+      <ExampleCard title="边框">
         <AccordionBordersExample />
       </ExampleCard>
-      <ExampleCard id="card" title="卡片">
+      <ExampleCard title="卡片">
         <AccordionCardExample />
       </ExampleCard>
     </div>

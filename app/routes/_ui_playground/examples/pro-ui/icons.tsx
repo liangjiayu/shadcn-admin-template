@@ -114,14 +114,13 @@ function ColorExample() {
 export default function IconsExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="overview" title="图标总览" description="悬停查看组件名，点击即可复制。">
+      <ExampleCard title="图标总览" description="悬停查看组件名，点击即可复制。">
         <OverviewExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸" description="通过 size 属性调整图标大小（默认 24）。">
+      <ExampleCard title="尺寸" description="通过 size 属性调整图标大小（默认 24）。">
         <SizeExample />
       </ExampleCard>
       <ExampleCard
-        id="color"
         title="颜色与主题"
         description="单色图标基于 currentColor，通过文字颜色类即可控制并自动适配深浅色主题。"
       >

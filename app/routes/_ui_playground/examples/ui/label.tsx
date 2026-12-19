@@ -15,7 +15,7 @@ function LabelDemoExample() {
 export default function LabelExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="基础用法">
+      <ExampleCard title="基础用法">
         <LabelDemoExample />
       </ExampleCard>
     </div>

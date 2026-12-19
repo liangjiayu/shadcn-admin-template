@@ -441,40 +441,40 @@ function ButtonGroupPopoverExample() {
 export default function ButtonGroupExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <ButtonGroupDemoExample />
       </ExampleCard>
-      <ExampleCard id="orientation" title="方向">
+      <ExampleCard title="方向">
         <ButtonGroupOrientationExample />
       </ExampleCard>
-      <ExampleCard id="size" title="尺寸">
+      <ExampleCard title="尺寸">
         <ButtonGroupSizeExample />
       </ExampleCard>
-      <ExampleCard id="nested" title="嵌套分组">
+      <ExampleCard title="嵌套分组">
         <ButtonGroupNestedExample />
       </ExampleCard>
-      <ExampleCard id="separator" title="分隔符">
+      <ExampleCard title="分隔符">
         <ButtonGroupSeparatorExample />
       </ExampleCard>
-      <ExampleCard id="split" title="拆分按钮">
+      <ExampleCard title="拆分按钮">
         <ButtonGroupSplitExample />
       </ExampleCard>
-      <ExampleCard id="input" title="输入框">
+      <ExampleCard title="输入框">
         <ButtonGroupInputExample />
       </ExampleCard>
-      <ExampleCard id="input-group" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <ButtonGroupInputGroupExample />
       </ExampleCard>
-      <ExampleCard id="dropdown" title="下拉菜单">
+      <ExampleCard title="下拉菜单">
         <ButtonGroupDropdownExample />
       </ExampleCard>
-      <ExampleCard id="select" title="选择器">
+      <ExampleCard title="选择器">
         <ButtonGroupSelectExample />
       </ExampleCard>
-      <ExampleCard id="popover" title="气泡面板">
+      <ExampleCard title="气泡面板">
         <ButtonGroupPopoverExample />
       </ExampleCard>
-      <ExampleCard id="buttongrouptext" title="文本">
+      <ExampleCard title="文本">
         <ButtonGroupButtonGroupTextExample />
       </ExampleCard>
     </div>

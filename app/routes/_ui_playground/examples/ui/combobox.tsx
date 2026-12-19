@@ -381,34 +381,34 @@ function ComboboxInputGroupExample() {
 export default function ComboboxExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <ComboboxBasicExample />
       </ExampleCard>
-      <ExampleCard id="multiple" title="多项选择">
+      <ExampleCard title="多项选择">
         <ComboboxMultipleExample />
       </ExampleCard>
-      <ExampleCard id="clear-button" title="清空按钮">
+      <ExampleCard title="清空按钮">
         <ComboboxClearButtonExample />
       </ExampleCard>
-      <ExampleCard id="groups" title="分组">
+      <ExampleCard title="分组">
         <ComboboxGroupsExample />
       </ExampleCard>
-      <ExampleCard id="custom-items" title="自定义选项">
+      <ExampleCard title="自定义选项">
         <ComboboxCustomItemsExample />
       </ExampleCard>
-      <ExampleCard id="invalid" title="无效状态">
+      <ExampleCard title="无效状态">
         <ComboboxInvalidExample />
       </ExampleCard>
-      <ExampleCard id="disabled" title="禁用状态">
+      <ExampleCard title="禁用状态">
         <ComboboxDisabledExample />
       </ExampleCard>
-      <ExampleCard id="auto-highlight" title="自动高亮">
+      <ExampleCard title="自动高亮">
         <ComboboxAutoHighlightExample />
       </ExampleCard>
-      <ExampleCard id="popup" title="弹窗触发">
+      <ExampleCard title="弹窗触发">
         <ComboboxPopupExample />
       </ExampleCard>
-      <ExampleCard id="input-group" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <ComboboxInputGroupExample />
       </ExampleCard>
     </div>

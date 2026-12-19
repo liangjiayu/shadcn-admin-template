@@ -84,22 +84,22 @@ function SkeletonTableExample() {
 export default function SkeletonExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <SkeletonDemoExample />
       </ExampleCard>
-      <ExampleCard id="avatar" title="头像">
+      <ExampleCard title="头像">
         <SkeletonAvatarExample />
       </ExampleCard>
-      <ExampleCard id="card" title="卡片">
+      <ExampleCard title="卡片">
         <SkeletonCardExample />
       </ExampleCard>
-      <ExampleCard id="text" title="文本">
+      <ExampleCard title="文本">
         <SkeletonTextExample />
       </ExampleCard>
-      <ExampleCard id="form" title="表单">
+      <ExampleCard title="表单">
         <SkeletonFormExample />
       </ExampleCard>
-      <ExampleCard id="table" title="表格">
+      <ExampleCard title="表格">
         <SkeletonTableExample />
       </ExampleCard>
     </div>

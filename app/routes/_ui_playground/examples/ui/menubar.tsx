@@ -304,19 +304,19 @@ function MenubarWithIconsExample() {
 export default function MenubarExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <MenubarDemoExample />
       </ExampleCard>
-      <ExampleCard id="checkbox" title="复选框">
+      <ExampleCard title="复选框">
         <MenubarCheckboxExample />
       </ExampleCard>
-      <ExampleCard id="radio" title="单选项">
+      <ExampleCard title="单选项">
         <MenubarRadioExample />
       </ExampleCard>
-      <ExampleCard id="submenu" title="子菜单">
+      <ExampleCard title="子菜单">
         <MenubarSubmenuExample />
       </ExampleCard>
-      <ExampleCard id="with-icons" title="带图标">
+      <ExampleCard title="带图标">
         <MenubarWithIconsExample />
       </ExampleCard>
     </div>

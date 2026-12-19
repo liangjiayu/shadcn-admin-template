@@ -119,25 +119,22 @@ function StackExample() {
 export default function ToastExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="types" title="提示类型" description="包含成功、信息、警告、错误与默认提示。">
+      <ExampleCard title="提示类型" description="包含成功、信息、警告、错误与默认提示。">
         <TypesExample />
       </ExampleCard>
       <ExampleCard
-        id="rich"
         title="可关闭与扩展内容"
         description="按需配置 data.closable、description 与 actionProps。"
       >
         <RichContentExample />
       </ExampleCard>
       <ExampleCard
-        id="async"
         title="加载与异步状态"
         description="支持手动更新 Loading 状态或通过 promise 自动切换。"
       >
         <AsyncExample />
       </ExampleCard>
       <ExampleCard
-        id="stack"
         title="连续堆叠与关闭"
         description="顶部居中垂直平铺展开，新消息展示在最前，默认最多同时展示 5 条。"
       >

@@ -225,16 +225,16 @@ function CollapsibleFileTreeExample() {
 export default function CollapsibleExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <CollapsibleDemoExample />
       </ExampleCard>
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <CollapsibleBasicExample />
       </ExampleCard>
-      <ExampleCard id="settings-panel" title="设置面板">
+      <ExampleCard title="设置面板">
         <CollapsibleSettingsPanelExample />
       </ExampleCard>
-      <ExampleCard id="file-tree" title="文件树">
+      <ExampleCard title="文件树">
         <CollapsibleFileTreeExample />
       </ExampleCard>
     </div>

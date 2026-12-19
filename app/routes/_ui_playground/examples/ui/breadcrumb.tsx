@@ -1,4 +1,5 @@
 import { ChevronDownIcon, DotIcon } from 'lucide-react';
+import { Link } from 'react-router';
 
 import {
   Breadcrumb,
@@ -18,6 +19,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 import { ExampleCard } from '../../components/example-card';
+import { componentPath, defaultComponentPath } from '../../registry';
 
 function BreadcrumbBasicExample() {
   return (
@@ -44,13 +46,13 @@ function BreadcrumbCustomSeparatorExample() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="/" />}>首页</BreadcrumbLink>
+          <BreadcrumbLink href="#">首页</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="/components" />}>组件</BreadcrumbLink>
+          <BreadcrumbLink href="#">组件</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
@@ -68,7 +70,7 @@ function BreadcrumbCollapsedExample() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="/" />}>首页</BreadcrumbLink>
+          <BreadcrumbLink href="#">首页</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -76,9 +78,7 @@ function BreadcrumbCollapsedExample() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="https://ui.shadcn.com/docs/components" />}>
-            组件
-          </BreadcrumbLink>
+          <BreadcrumbLink href="#">组件</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -94,11 +94,13 @@ function BreadcrumbLinkComponentExample() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="#link-component" />}>首页</BreadcrumbLink>
+          <BreadcrumbLink render={<Link to={defaultComponentPath} />}>首页</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="#link-component" />}>组件</BreadcrumbLink>
+          <BreadcrumbLink render={<Link to={componentPath('ui', 'breadcrumb')} />}>
+            组件
+          </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -114,7 +116,7 @@ function BreadcrumbDropdownExample() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<a href="#dropdown" />}>首页</BreadcrumbLink>
+          <BreadcrumbLink href="#">首页</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
@@ -150,19 +152,19 @@ function BreadcrumbDropdownExample() {
 export default function BreadcrumbExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <BreadcrumbBasicExample />
       </ExampleCard>
-      <ExampleCard id="custom-separator" title="自定义分隔符">
+      <ExampleCard title="自定义分隔符">
         <BreadcrumbCustomSeparatorExample />
       </ExampleCard>
-      <ExampleCard id="dropdown" title="下拉菜单">
+      <ExampleCard title="下拉菜单">
         <BreadcrumbDropdownExample />
       </ExampleCard>
-      <ExampleCard id="collapsed" title="省略层级">
+      <ExampleCard title="省略层级">
         <BreadcrumbCollapsedExample />
       </ExampleCard>
-      <ExampleCard id="link-component" title="链接组件">
+      <ExampleCard title="链接组件">
         <BreadcrumbLinkComponentExample />
       </ExampleCard>
     </div>

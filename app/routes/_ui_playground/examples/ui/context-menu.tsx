@@ -345,31 +345,31 @@ function ContextMenuSidesExample() {
 export default function ContextMenuExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <ContextMenuBasicExample />
       </ExampleCard>
-      <ExampleCard id="submenu" title="子菜单">
+      <ExampleCard title="子菜单">
         <ContextMenuSubmenuExample />
       </ExampleCard>
-      <ExampleCard id="shortcuts" title="快捷键">
+      <ExampleCard title="快捷键">
         <ContextMenuShortcutsExample />
       </ExampleCard>
-      <ExampleCard id="groups" title="分组">
+      <ExampleCard title="分组">
         <ContextMenuGroupsExample />
       </ExampleCard>
-      <ExampleCard id="icons" title="图标">
+      <ExampleCard title="图标">
         <ContextMenuIconsExample />
       </ExampleCard>
-      <ExampleCard id="checkboxes" title="复选项">
+      <ExampleCard title="复选项">
         <ContextMenuCheckboxesExample />
       </ExampleCard>
-      <ExampleCard id="radio" title="单选项">
+      <ExampleCard title="单选项">
         <ContextMenuRadioExample />
       </ExampleCard>
-      <ExampleCard id="destructive" title="危险样式">
+      <ExampleCard title="危险样式">
         <ContextMenuDestructiveExample />
       </ExampleCard>
-      <ExampleCard id="sides" title="方向">
+      <ExampleCard title="方向">
         <ContextMenuSidesExample />
       </ExampleCard>
     </div>

@@ -1,12 +1,12 @@
 import { ProFormRadioGroup } from '@/components/pro-form';
 
-import { ExampleCard } from '../../components/example-card';
-import { FormExample } from '../../components/pro-form-example';
+import { ExampleCard } from '../../../components/example-card';
+import { FormExample } from './pro-form-example';
 
 export default function ProFormRadioGroupExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法" description="选择一个通知渠道，提交对应的字符串值。">
+      <ExampleCard title="基础用法" description="选择一个通知渠道，提交对应的字符串值。">
         <FormExample defaultValues={{ channel: 'email' }}>
           <ProFormRadioGroup
             name="channel"
@@ -19,7 +19,6 @@ export default function ProFormRadioGroupExamples() {
         </FormExample>
       </ExampleCard>
       <ExampleCard
-        id="numeric"
         title="数字选项与禁用选项"
         description="选择结果保持数字类型，已停用的选项不可选择。"
       >

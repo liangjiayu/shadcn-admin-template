@@ -41,13 +41,13 @@ function AspectRatioPortraitExample() {
 export default function AspectRatioExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <AspectRatioDemoExample />
       </ExampleCard>
-      <ExampleCard id="square" title="正方形">
+      <ExampleCard title="正方形">
         <AspectRatioSquareExample />
       </ExampleCard>
-      <ExampleCard id="portrait" title="竖图">
+      <ExampleCard title="竖图">
         <AspectRatioPortraitExample />
       </ExampleCard>
     </div>

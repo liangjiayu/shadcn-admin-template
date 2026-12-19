@@ -97,19 +97,19 @@ function KbdTooltipExample() {
 export default function KbdExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <KbdDemoExample />
       </ExampleCard>
-      <ExampleCard id="group" title="分组">
+      <ExampleCard title="分组">
         <KbdGroupExample />
       </ExampleCard>
-      <ExampleCard id="button" title="按钮">
+      <ExampleCard title="按钮">
         <KbdButtonExample />
       </ExampleCard>
-      <ExampleCard id="tooltip" title="文字提示">
+      <ExampleCard title="文字提示">
         <KbdTooltipExample />
       </ExampleCard>
-      <ExampleCard id="input-group" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <KbdInputGroupExample />
       </ExampleCard>
     </div>

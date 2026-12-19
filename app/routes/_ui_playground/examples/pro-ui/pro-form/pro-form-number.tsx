@@ -1,18 +1,17 @@
 import { ProFormNumber } from '@/components/pro-form';
 
-import { ExampleCard } from '../../components/example-card';
-import { FormExample } from '../../components/pro-form-example';
+import { ExampleCard } from '../../../components/example-card';
+import { FormExample } from './pro-form-example';
 
 export default function ProFormNumberExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法" description="提交值为 number；清空输入后为 null。">
+      <ExampleCard title="基础用法" description="提交值为 number；清空输入后为 null。">
         <FormExample defaultValues={{ quantity: 2 as number | null }}>
           <ProFormNumber name="quantity" label="数量" />
         </FormExample>
       </ExampleCard>
       <ExampleCard
-        id="range"
         title="范围校验"
         description="通过 rules 校验数值范围；fieldProps 控制输入框范围与步长。"
       >

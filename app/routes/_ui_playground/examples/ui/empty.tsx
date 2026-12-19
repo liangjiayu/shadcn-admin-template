@@ -173,22 +173,22 @@ function EmptyInputGroupExample() {
 export default function EmptyExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="demo" title="总览">
+      <ExampleCard title="总览">
         <EmptyDemoExample />
       </ExampleCard>
-      <ExampleCard id="outline" title="描边">
+      <ExampleCard title="描边">
         <EmptyOutlineExample />
       </ExampleCard>
-      <ExampleCard id="background" title="背景">
+      <ExampleCard title="背景">
         <EmptyBackgroundExample />
       </ExampleCard>
-      <ExampleCard id="avatar" title="头像">
+      <ExampleCard title="头像">
         <EmptyAvatarExample />
       </ExampleCard>
-      <ExampleCard id="avatar-group" title="头像组">
+      <ExampleCard title="头像组">
         <EmptyAvatarGroupExample />
       </ExampleCard>
-      <ExampleCard id="inputgroup" title="输入框组合">
+      <ExampleCard title="输入框组合">
         <EmptyInputGroupExample />
       </ExampleCard>
     </div>

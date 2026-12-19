@@ -1,10 +1,9 @@
 import { lazy } from 'react';
 
-import type { PlaygroundLibraryConfig } from '../../types';
+import type { PlaygroundLibraryConfig } from '../../registry';
 
 export const uiLibrary = {
   name: 'UI 组件',
-  defaultComponent: 'button',
   groups: [
     {
       id: 'basic',

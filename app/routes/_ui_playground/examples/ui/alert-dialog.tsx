@@ -123,19 +123,19 @@ function AlertDialogDestructiveExample() {
 export default function AlertDialogExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <AlertDialogBasicExample />
       </ExampleCard>
-      <ExampleCard id="small" title="小尺寸">
+      <ExampleCard title="小尺寸">
         <AlertDialogSmallExample />
       </ExampleCard>
-      <ExampleCard id="media" title="图标">
+      <ExampleCard title="图标">
         <AlertDialogMediaExample />
       </ExampleCard>
-      <ExampleCard id="small-with-media" title="小尺寸图标">
+      <ExampleCard title="小尺寸图标">
         <AlertDialogSmallWithMediaExample />
       </ExampleCard>
-      <ExampleCard id="destructive" title="危险样式">
+      <ExampleCard title="危险样式">
         <AlertDialogDestructiveExample />
       </ExampleCard>
     </div>

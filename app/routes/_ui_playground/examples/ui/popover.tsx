@@ -90,13 +90,13 @@ function PopoverWithFormExample() {
 export default function PopoverExamples() {
   return (
     <div className="space-y-6">
-      <ExampleCard id="basic" title="基础用法">
+      <ExampleCard title="基础用法">
         <PopoverBasicExample />
       </ExampleCard>
-      <ExampleCard id="align" title="对齐">
+      <ExampleCard title="对齐">
         <PopoverAlignExample />
       </ExampleCard>
-      <ExampleCard id="with-form" title="简单表单">
+      <ExampleCard title="简单表单">
         <PopoverWithFormExample />
       </ExampleCard>
     </div>
