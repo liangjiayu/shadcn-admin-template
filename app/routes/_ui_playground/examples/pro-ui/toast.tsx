@@ -139,7 +139,7 @@ export default function ToastExamples() {
       <ExampleCard
         id="stack"
         title="连续堆叠与关闭"
-        description="顶部居中垂直平铺展开，新消息展示在最前，默认最多同时展示 3 条。"
+        description="顶部居中垂直平铺展开，新消息展示在最前，默认最多同时展示 5 条。"
       >
         <StackExample />
       </ExampleCard>

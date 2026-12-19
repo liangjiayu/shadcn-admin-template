@@ -6,16 +6,15 @@ import {
   type ToastObject,
 } from '@base-ui/react/toast';
 import { cn } from 'cn';
-import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  CircleXIcon,
-  InfoIcon,
-  LoaderCircleIcon,
-  XIcon,
-} from 'lucide-react';
+import { LoaderCircleIcon, XIcon } from 'lucide-react';
 import type * as React from 'react';
 
+import {
+  CircleAlertFilledIcon,
+  CircleCheckFilledIcon,
+  CircleInfoFilledIcon,
+  CircleXFilledIcon,
+} from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
 export type ToastType = 'success' | 'info' | 'warning' | 'error' | 'loading';
@@ -71,39 +70,15 @@ function ToastIcon({ type, className }: { type: string | undefined; className?: 
   let icon: React.ReactNode = null;
 
   if (type === 'success') {
-    icon = (
-      <CircleCheckIcon
-        strokeWidth={2.5}
-        className="size-4.5 text-white [&_circle]:fill-green-500 [&_circle]:stroke-none"
-        aria-hidden="true"
-      />
-    );
+    icon = <CircleCheckFilledIcon className="size-4 text-green-500 dark:text-green-400" />;
   } else if (type === 'info') {
-    icon = (
-      <InfoIcon
-        strokeWidth={2.5}
-        className="size-4.5 text-white [&_circle]:fill-blue-500 [&_circle]:stroke-none"
-        aria-hidden="true"
-      />
-    );
+    icon = <CircleInfoFilledIcon className="size-4 text-blue-500 dark:text-blue-400" />;
   } else if (type === 'warning') {
-    icon = (
-      <CircleAlertIcon
-        strokeWidth={2.5}
-        className="size-4.5 text-white [&_circle]:fill-amber-500 [&_circle]:stroke-none"
-        aria-hidden="true"
-      />
-    );
+    icon = <CircleAlertFilledIcon className="size-4 text-amber-500 dark:text-amber-400" />;
   } else if (type === 'error') {
-    icon = (
-      <CircleXIcon
-        strokeWidth={2.5}
-        className="size-4.5 text-white [&_circle]:fill-red-500 [&_circle]:stroke-none"
-        aria-hidden="true"
-      />
-    );
+    icon = <CircleXFilledIcon className="size-4 text-red-500 dark:text-red-400" />;
   } else if (type === 'loading') {
-    icon = <LoaderCircleIcon className="size-4 animate-spin text-blue-500" aria-hidden="true" />;
+    icon = <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />;
   }
 
   if (!icon) {
@@ -140,8 +115,8 @@ function ToastList() {
         swipeDirection={[]}
         data-slot="toast"
         className={cn(
-          'pointer-events-auto absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100vw-2rem)] rounded-lg border border-black/5 bg-popover text-popover-foreground shadow-[0_6px_16px_0_rgb(0_0_0/0.08),0_3px_6px_-4px_rgb(0_0_0/0.12),0_9px_28px_8px_rgb(0_0_0/0.05)] will-change-[translate,scale,opacity] outline-none sm:max-w-md',
-          'dark:border-border dark:shadow-[0_6px_16px_0_rgb(0_0_0/0.32),0_3px_6px_-4px_rgb(0_0_0/0.48),0_9px_28px_8px_rgb(0_0_0/0.2)]',
+          'pointer-events-auto absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[calc(100vw-2rem)] rounded-lg border border-black/5 bg-popover text-popover-foreground shadow-[0_4px_12px_0_rgb(0_0_0/0.08),0_2px_5px_-3px_rgb(0_0_0/0.12),0_6px_16px_4px_rgb(0_0_0/0.04)] will-change-[translate,scale,opacity] outline-none sm:max-w-md',
+          'dark:border-border dark:shadow-[0_4px_12px_0_rgb(0_0_0/0.32),0_2px_5px_-3px_rgb(0_0_0/0.48),0_6px_16px_4px_rgb(0_0_0/0.16)]',
           'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
           // 补齐相邻提示之间的悬浮热区，避免鼠标移过间隙时误恢复倒计时
           "after:absolute after:inset-x-0 after:top-full after:h-3 after:content-['']",
@@ -203,11 +178,12 @@ function ToastList() {
 
 export function Toaster({
   children,
+  limit = 5,
   toastManager: manager = toastManager,
   ...props
 }: ToasterProps) {
   return (
-    <ToastPrimitive.Provider toastManager={manager} {...props}>
+    <ToastPrimitive.Provider limit={limit} toastManager={manager} {...props}>
       {children}
       <ToastPrimitive.Portal data-slot="toast-portal">
         <ToastPrimitive.Viewport

@@ -16,15 +16,19 @@ describe('toast', () => {
 
     act(() => {
       toast.success('保存成功');
+      toast.info('提示信息');
+      toast.warning('风险警告');
       toast.error('保存失败');
       toast.add({ title: '无图标提示' });
     });
 
     expect(screen.getByText('保存成功')).toBeInTheDocument();
+    expect(screen.getByText('提示信息')).toBeInTheDocument();
+    expect(screen.getByText('风险警告')).toBeInTheDocument();
     expect(screen.getByText('保存失败')).toBeInTheDocument();
     expect(screen.getByText('无图标提示')).toBeInTheDocument();
 
-    expect(document.querySelectorAll('[data-slot="toast-icon"]')).toHaveLength(2);
+    expect(document.querySelectorAll('[data-slot="toast-icon"]')).toHaveLength(4);
     expect(screen.queryByRole('button', { name: '关闭通知' })).not.toBeInTheDocument();
   });
 
@@ -162,26 +166,26 @@ describe('toast', () => {
     expect(screen.getByText('常驻加载消息')).toBeInTheDocument();
   });
 
-  it('marks oldest toasts as limited when exceeding limit', () => {
-    render(<Toaster limit={2} />);
+  it('defaults limit to 5 and marks oldest toasts as limited when exceeded', () => {
+    render(<Toaster />);
 
     act(() => {
-      toast.success('消息 1');
-      toast.success('消息 2');
-      toast.success('消息 3');
+      for (let index = 1; index <= 6; index += 1) {
+        toast.success(`消息 ${index}`);
+      }
     });
 
     const toasts = Array.from(document.querySelectorAll('[data-slot="toast"]'));
-    expect(toasts).toHaveLength(3);
+    expect(toasts).toHaveLength(6);
 
     const limitedToast = screen.getByText('消息 1').closest('[data-slot="toast"]');
     const visibleToast2 = screen.getByText('消息 2').closest('[data-slot="toast"]');
-    const visibleToast3 = screen.getByText('消息 3').closest('[data-slot="toast"]');
+    const visibleToast6 = screen.getByText('消息 6').closest('[data-slot="toast"]');
 
     expect(limitedToast).toHaveAttribute('data-limited');
     expect(visibleToast2).not.toHaveAttribute('data-limited');
-    expect(visibleToast3).not.toHaveAttribute('data-limited');
-    expect(visibleToast3).toHaveStyle({ '--toast-index': '0' });
-    expect(visibleToast2).toHaveStyle({ '--toast-index': '1' });
+    expect(visibleToast6).not.toHaveAttribute('data-limited');
+    expect(visibleToast6).toHaveStyle({ '--toast-index': '0' });
+    expect(visibleToast2).toHaveStyle({ '--toast-index': '4' });
   });
 });

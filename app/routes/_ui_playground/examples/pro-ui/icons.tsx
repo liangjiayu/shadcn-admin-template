@@ -3,6 +3,10 @@ import { type ComponentType, useEffect, useRef, useState } from 'react';
 
 import {
   AppleIcon,
+  CircleAlertFilledIcon,
+  CircleCheckFilledIcon,
+  CircleInfoFilledIcon,
+  CircleXFilledIcon,
   FigmaIcon,
   GithubIcon,
   GoogleIcon,
@@ -22,6 +26,10 @@ type IconItem = {
 
 const iconItems: IconItem[] = [
   { name: 'AppleIcon', Component: AppleIcon },
+  { name: 'CircleAlertFilledIcon', Component: CircleAlertFilledIcon },
+  { name: 'CircleCheckFilledIcon', Component: CircleCheckFilledIcon },
+  { name: 'CircleInfoFilledIcon', Component: CircleInfoFilledIcon },
+  { name: 'CircleXFilledIcon', Component: CircleXFilledIcon },
   { name: 'FigmaIcon', Component: FigmaIcon },
   { name: 'GithubIcon', Component: GithubIcon },
   { name: 'GoogleIcon', Component: GoogleIcon },
