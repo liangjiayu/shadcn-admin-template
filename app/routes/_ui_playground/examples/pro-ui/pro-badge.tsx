@@ -90,7 +90,7 @@ function IconDotSizeExample() {
         </ProBadge>
         <ProBadge color="indigo" render={<a href="#link" />} size={size}>
           查看详情
-          <ArrowUpRight className="size-[1em]" />
+          <ArrowUpRight />
         </ProBadge>
       </div>
     </div>

@@ -1,3 +1,5 @@
+export { PRO_ALERT_TYPES, ProAlert } from './pro-alert';
+export type { ProAlertProps, ProAlertType } from './pro-alert';
 export { PRO_BADGE_COLORS, ProBadge } from './pro-badge';
 export type { ProBadgeColor, ProBadgeProps, ProBadgeSize, ProBadgeVariant } from './pro-badge';
 export { proConfirm } from './pro-confirm';

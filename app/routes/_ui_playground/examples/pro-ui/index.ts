@@ -15,6 +15,11 @@ export const proUiLibrary = {
           Content: lazy(() => import('./icons')),
         },
         {
+          slug: 'pro-alert',
+          name: 'ProAlert 警告提示',
+          Content: lazy(() => import('./pro-alert')),
+        },
+        {
           slug: 'pro-badge',
           name: 'ProBadge 增强标签',
           Content: lazy(() => import('./pro-badge')),
