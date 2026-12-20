@@ -2,7 +2,7 @@ import { usePagination } from 'ahooks';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
-import { ProPagination, ProTable, proConfirm, toast } from '@/components/pro-ui';
+import { ProPagination, ProTable, modal, toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
 import { ModalActionType } from '@/constants';
 import { fastAPI } from '@/services';
@@ -52,9 +52,8 @@ export default function TaskPage() {
   };
 
   const openDelete = (row: FastAPI.Task) => {
-    proConfirm({
-      title: '删除任务',
-      content: `确定要删除任务「${row.name}」吗？该操作不可恢复。`,
+    void modal.confirm({
+      description: `确定要删除任务「${row.name}」吗？该操作不可恢复。`,
       okText: '确认删除',
       okVariant: 'destructive',
       onOk: async () => {
@@ -62,6 +61,8 @@ export default function TaskPage() {
         toast.success('删除成功');
         refresh();
       },
+      title: '删除任务',
+      type: 'error',
     });
   };
 

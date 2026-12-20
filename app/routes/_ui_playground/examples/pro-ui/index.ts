@@ -35,9 +35,9 @@ export const proUiLibrary = {
           Content: lazy(() => import('./pro-table')),
         },
         {
-          slug: 'pro-confirm',
-          name: 'ProConfirm 确认弹窗',
-          Content: lazy(() => import('./pro-confirm')),
+          slug: 'modal',
+          name: 'Modal 命令式弹窗',
+          Content: lazy(() => import('./modal')),
         },
         {
           slug: 'toast',

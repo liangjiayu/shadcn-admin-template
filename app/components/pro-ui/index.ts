@@ -2,8 +2,15 @@ export { PRO_ALERT_TYPES, ProAlert } from './pro-alert';
 export type { ProAlertProps, ProAlertType } from './pro-alert';
 export { PRO_BADGE_COLORS, ProBadge } from './pro-badge';
 export type { ProBadgeColor, ProBadgeProps, ProBadgeSize, ProBadgeVariant } from './pro-badge';
-export { proConfirm } from './pro-confirm';
-export type { ProConfirmOptions } from './pro-confirm';
+export { MODAL_TYPES, ModalHost, modal } from './modal';
+export type {
+  ModalCancelProps,
+  ModalOkProps,
+  ModalOptions,
+  ModalShortcutOptions,
+  ModalSize,
+  ModalType,
+} from './modal';
 export { ProPagination } from './pro-pagination';
 export type { ProPaginationAlign, ProPaginationProps, ProPaginationSize } from './pro-pagination';
 export { ProTable, ProTableView, SELECTION_COLUMN_ID, createSelectionColumn } from './pro-table';

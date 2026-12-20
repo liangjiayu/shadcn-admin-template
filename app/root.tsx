@@ -9,7 +9,7 @@ import {
 } from 'react-router';
 
 import { NProgressBar } from '@/components/nprogress-bar';
-import { Toaster } from '@/components/pro-ui';
+import { ModalHost, Toaster } from '@/components/pro-ui';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SITE_APP_TITLE, SITE_LOGO_URL } from '@/constants';
 import { useTheme } from '@/hooks/use-theme';
@@ -61,6 +61,7 @@ export default function App() {
       <NProgressBar />
       <TooltipProvider>
         <Outlet />
+        <ModalHost />
       </TooltipProvider>
       <Toaster />
     </QueryClientProvider>
