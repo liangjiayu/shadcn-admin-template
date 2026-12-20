@@ -220,23 +220,13 @@ export function ProPagination({
           disabled={disabled}
           onValueChange={(v) => handlePageSizeChange(Number(v))}
         >
-          <SelectTrigger
-            size={size}
-            className={cn('min-w-28 tabular-nums', isSmall && 'min-w-25 text-xs')}
-          >
+          <SelectTrigger size={size}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent align="end" className="w-auto min-w-(--anchor-width) rounded-lg">
+          <SelectContent align="end" className="w-auto min-w-(--anchor-width)">
             <SelectGroup>
               {normalizedPageSizeOptions.map((n) => (
-                <SelectItem
-                  key={n}
-                  value={String(n)}
-                  className={cn(
-                    'rounded-md py-1.5 pr-7 pl-2 tabular-nums',
-                    isSmall && 'py-1 text-xs',
-                  )}
-                >
+                <SelectItem key={n} value={String(n)}>
                   {n} 条/页
                 </SelectItem>
               ))}

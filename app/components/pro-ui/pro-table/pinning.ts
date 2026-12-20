@@ -47,6 +47,9 @@ export function useScrollShadow(
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(update);
       observer.observe(el);
+      if (el.firstElementChild) {
+        observer.observe(el.firstElementChild);
+      }
     }
 
     return () => {
@@ -61,13 +64,13 @@ export function useScrollShadow(
 type PinnedCellOptions = {
   canScrollLeft: boolean;
   canScrollRight: boolean;
-  isHeader: boolean;
+  section: 'header' | 'body' | 'footer';
 };
 
 /** 计算固定列（或普通带宽度列）的粘性定位样式、背景覆盖与边缘阴影类名 */
 export function getPinnedCellProps<T>(
   column: Column<T, unknown>,
-  { canScrollLeft, canScrollRight, isHeader }: PinnedCellOptions,
+  { canScrollLeft, canScrollRight, section }: PinnedCellOptions,
 ): {
   className: string;
   dataPinned?: 'left' | 'right';
@@ -97,9 +100,9 @@ export function getPinnedCellProps<T>(
   };
 
   const className = cn(
-    isHeader
-      ? 'z-30 bg-muted'
-      : 'z-10 bg-background transition-colors group-hover/row:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] group-data-[state=selected]/row:bg-muted',
+    section === 'body'
+      ? 'z-10 bg-(--pro-table-bg,var(--background)) transition-colors group-hover/row:bg-[color-mix(in_oklab,var(--muted)_50%,var(--pro-table-bg,var(--background)))] group-data-[state=selected]/row:bg-muted'
+      : 'z-30 bg-muted',
     isLastLeft &&
       canScrollLeft &&
       'after:pointer-events-none after:absolute after:top-0 after:-right-3 after:bottom-0 after:w-3 after:shadow-[inset_10px_0_8px_-8px_rgba(0,0,0,0.12)] dark:after:shadow-[inset_10px_0_8px_-8px_rgba(0,0,0,0.45)]',

@@ -360,7 +360,7 @@ describe('ProTable', () => {
     expect(onRowClick).toHaveBeenCalledWith('张三');
   });
 
-  it('renders ui/empty by default, supports custom empty node, and shows loading overlay', () => {
+  it('renders ui/empty by default, supports custom empty node, hides empty while loading, and shows loading overlay', () => {
     const { container, rerender } = render(
       <ProTable columns={[createSelectionColumn<RowItem>(), ...baseColumns]} data={[]} />,
     );
@@ -371,8 +371,13 @@ describe('ProTable', () => {
     expect(screen.getByText('暂无数据')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="pro-table-loading"]')).not.toBeInTheDocument();
 
-    rerender(<ProTable columns={baseColumns} data={[]} empty="没有匹配的记录" loading />);
+    rerender(<ProTable columns={baseColumns} data={[]} empty="没有匹配的记录" />);
     expect(screen.getByText('没有匹配的记录').closest('td')).toHaveAttribute('colspan', '3');
+
+    rerender(<ProTable columns={baseColumns} data={[]} empty="没有匹配的记录" loading />);
+    expect(screen.queryByText('没有匹配的记录')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-slot="empty"]')).not.toBeInTheDocument();
+    expect(container.querySelector('tbody td')).toHaveClass('h-36');
     expect(container.querySelector('[data-slot="pro-table"]')).toHaveAttribute('aria-busy', 'true');
     expect(container.querySelector('[data-slot="pro-table-loading"]')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
@@ -380,6 +385,97 @@ describe('ProTable', () => {
     rerender(<ProTable columns={baseColumns} data={rows} loading />);
     expect(screen.getByText('张三')).toBeInTheDocument();
     expect(container.querySelector('[data-slot="pro-table-loading"]')).toBeInTheDocument();
+  });
+
+  it('renders default emptyCell placeholder for empty values while preserving 0, false, and custom cells', () => {
+    type NullableRow = {
+      id: number;
+      emptyStr: string;
+      nullable: string | null;
+      missing?: string;
+      zero: number;
+      flag: boolean;
+      custom: string | null;
+    };
+
+    const nullableColumns: ColumnDef<NullableRow>[] = [
+      { accessorKey: 'emptyStr', header: '空串', meta: { ellipsis: true } },
+      { accessorKey: 'nullable', header: '空值' },
+      { accessorKey: 'missing', header: '未定义' },
+      { accessorKey: 'zero', header: '零' },
+      { accessorKey: 'flag', header: '布尔' },
+      { accessorKey: 'custom', header: '自定义', cell: () => null },
+    ];
+
+    const nullableRows: NullableRow[] = [
+      { id: 1, emptyStr: '', nullable: null, zero: 0, flag: false, custom: null },
+    ];
+
+    const { container, rerender } = render(
+      <ProTable columns={nullableColumns} data={nullableRows} />,
+    );
+
+    const cells = Array.from(container.querySelectorAll('tbody td'));
+    expect(cells[0]).toHaveTextContent('-');
+    expect(cells[0].querySelector('div')).not.toHaveAttribute('title');
+    expect(cells[1]).toHaveTextContent('-');
+    expect(cells[2]).toHaveTextContent('-');
+    expect(cells[3]).toHaveTextContent('0');
+    expect(cells[4]).toHaveTextContent('false');
+    expect(cells[5]).toHaveTextContent('');
+
+    rerender(<ProTable columns={nullableColumns} data={nullableRows} emptyCell="--" />);
+    expect(container.querySelectorAll('tbody td')[1]).toHaveTextContent('--');
+
+    rerender(<ProTable columns={nullableColumns} data={nullableRows} emptyCell={null} />);
+    expect(container.querySelectorAll('tbody td')[1]).toHaveTextContent('');
+  });
+
+  it('renders tfoot summary row only when footer is defined and data is non-empty, supporting sticky bottom and pinning', () => {
+    const { container: noFooterContainer, unmount } = render(
+      <ProTable columns={baseColumns} data={rows} />,
+    );
+    expect(noFooterContainer.querySelector('tfoot')).not.toBeInTheDocument();
+    unmount();
+
+    const footerColumns: ColumnDef<RowItem>[] = [
+      { id: 'name', accessorKey: 'name', header: '姓名', footer: '合计', size: 120 },
+      { id: 'role', accessorKey: 'role', header: '角色', size: 120 },
+      {
+        id: 'score',
+        accessorKey: 'score',
+        header: '分数',
+        footer: ({ table }) =>
+          table.getRowModel().rows.reduce((sum, r) => sum + r.original.score, 0),
+        size: 100,
+        meta: { align: 'right' },
+      },
+    ];
+
+    const { container, rerender } = render(
+      <ProTable
+        columns={footerColumns}
+        data={rows}
+        initialState={{ columnPinning: { left: ['name'], right: ['score'] } }}
+        scroll={{ x: 600, y: 200 }}
+      />,
+    );
+
+    const tfoot = container.querySelector('tfoot');
+    expect(tfoot).toBeInTheDocument();
+    expect(tfoot).toHaveClass('sticky', 'bottom-0');
+
+    const footerCells = Array.from(tfoot!.querySelectorAll('td'));
+    expect(footerCells[0]).toHaveTextContent('合计');
+    expect(footerCells[0]).toHaveAttribute('data-pinned', 'left');
+    expect(footerCells[0]).toHaveStyle({ position: 'sticky', left: '0px' });
+
+    expect(footerCells[2]).toHaveTextContent('256');
+    expect(footerCells[2]).toHaveAttribute('data-pinned', 'right');
+    expect(footerCells[2]).toHaveClass('text-right');
+
+    rerender(<ProTable columns={footerColumns} data={[]} />);
+    expect(container.querySelector('tfoot')).not.toBeInTheDocument();
   });
 
   it('allows composing ProTableView directly with external useReactTable instance', async () => {

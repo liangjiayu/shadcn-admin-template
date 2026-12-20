@@ -49,5 +49,7 @@ export type ProTableViewProps<T> = {
 
 /** 开箱即用表格属性：原生继承 TanStack TableOptions，叠加视图层配置 */
 export type ProTableProps<T> = Omit<TableOptions<T>, 'getCoreRowModel'> & {
+  /** 空值单元格占位内容（仅作用于未自定义 cell 且值为 null / undefined / '' 的单元格），默认 '-'，传 null 关闭 */
+  emptyCell?: React.ReactNode;
   getCoreRowModel?: TableOptions<T>['getCoreRowModel'];
 } & Omit<ProTableViewProps<T>, 'table'>;

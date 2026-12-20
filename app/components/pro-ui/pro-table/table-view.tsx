@@ -5,7 +5,14 @@ import { type CSSProperties, useRef } from 'react';
 
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Spinner } from '@/components/ui/spinner';
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 import { getPinnedCellProps, useScrollShadow } from './pinning';
 import { SortableHeader } from './sorting';
@@ -65,6 +72,10 @@ export function ProTableView<T>({
   const rows = table.getRowModel().rows;
   const visibleColCount = Math.max(1, table.getVisibleLeafColumns().length);
   const hasVerticalScroll = scroll?.y != null;
+  const footerGroups = table.getFooterGroups();
+  const hasFooter = footerGroups.some((group) =>
+    group.headers.some((header) => !header.isPlaceholder && header.column.columnDef.footer != null),
+  );
 
   const tableStyle: CSSProperties | undefined =
     scroll?.x !== undefined && scroll.x !== true ? { minWidth: scroll.x } : undefined;
@@ -73,7 +84,11 @@ export function ProTableView<T>({
     <div
       data-slot="pro-table"
       aria-busy={loading || undefined}
-      className={cn('relative overflow-hidden rounded-lg border', className)}
+      className={cn(
+        '@container relative overflow-hidden rounded-lg border',
+        hasPinnedColumns && 'bg-(--pro-table-bg,var(--background))',
+        className,
+      )}
     >
       <div
         ref={scrollContainerRef}
@@ -85,11 +100,16 @@ export function ProTableView<T>({
           data-slot="table"
           style={tableStyle}
           className={cn(
-            'caption-bottom text-sm',
+            'caption-bottom border-separate border-spacing-0 text-sm',
             scroll?.x === true ? 'w-max min-w-full' : 'w-full',
           )}
         >
-          <TableHeader className={cn('bg-muted', hasVerticalScroll && 'sticky top-0 z-20')}>
+          <TableHeader
+            className={cn(
+              'bg-muted [&_th]:border-b [&_tr]:border-b-0',
+              hasVerticalScroll && 'sticky top-0 z-20',
+            )}
+          >
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => {
@@ -98,7 +118,7 @@ export function ProTableView<T>({
                   const pinnedProps =
                     header.colSpan === 1
                       ? getPinnedCellProps(header.column, {
-                          isHeader: true,
+                          section: 'header',
                           canScrollLeft,
                           canScrollRight,
                         })
@@ -140,17 +160,34 @@ export function ProTableView<T>({
             ))}
           </TableHeader>
 
-          <TableBody>
+          <TableBody className="[&_td]:border-b [&_tr]:border-b-0 [&_tr:last-child_td]:border-b-0">
             {rows.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell
                   colSpan={visibleColCount}
                   className={cn(
                     'text-center text-muted-foreground',
-                    empty === undefined ? 'p-0' : 'h-24',
+                    loading
+                      ? 'h-36 p-0'
+                      : empty === undefined || scroll?.x != null
+                        ? 'p-0'
+                        : 'h-24',
                   )}
                 >
-                  {empty !== undefined ? empty : <DefaultEmpty />}
+                  {loading ? null : scroll?.x != null ? (
+                    <div
+                      className={cn(
+                        'sticky left-0 w-[100cqi]',
+                        empty !== undefined && 'flex h-24 items-center justify-center px-2',
+                      )}
+                    >
+                      {empty !== undefined ? empty : <DefaultEmpty />}
+                    </div>
+                  ) : empty !== undefined ? (
+                    empty
+                  ) : (
+                    <DefaultEmpty />
+                  )}
                 </TableCell>
               </TableRow>
             ) : (
@@ -169,7 +206,7 @@ export function ProTableView<T>({
                       const meta = cell.column.columnDef.meta;
                       const align = meta?.align ?? 'left';
                       const pinnedProps = getPinnedCellProps(cell.column, {
-                        isHeader: false,
+                        section: 'body',
                         canScrollLeft,
                         canScrollRight,
                       });
@@ -179,7 +216,8 @@ export function ProTableView<T>({
                       if (meta?.ellipsis) {
                         const rawValue = cell.getValue();
                         const title =
-                          typeof rawValue === 'string' || typeof rawValue === 'number'
+                          (typeof rawValue === 'string' && rawValue !== '') ||
+                          typeof rawValue === 'number'
                             ? String(rawValue)
                             : undefined;
                         const colSize = cell.column.columnDef.size;
@@ -221,6 +259,52 @@ export function ProTableView<T>({
               })
             )}
           </TableBody>
+
+          {hasFooter && rows.length > 0 ? (
+            <TableFooter
+              className={cn(
+                'border-t-0 bg-muted font-medium [&_tr]:border-b-0 [&_tr:first-child_td]:border-t [&_tr:not(:last-child)_td]:border-b',
+                hasVerticalScroll && 'sticky bottom-0 z-20',
+              )}
+            >
+              {footerGroups.map((footerGroup) => (
+                <TableRow key={footerGroup.id} className="hover:bg-transparent">
+                  {footerGroup.headers.map((header) => {
+                    const meta = header.column.columnDef.meta;
+                    const align = meta?.align ?? 'left';
+                    const pinnedProps =
+                      header.colSpan === 1
+                        ? getPinnedCellProps(header.column, {
+                            section: 'footer',
+                            canScrollLeft,
+                            canScrollRight,
+                          })
+                        : undefined;
+
+                    return (
+                      <TableCell
+                        key={header.id}
+                        colSpan={header.colSpan > 1 ? header.colSpan : undefined}
+                        data-pinned={pinnedProps?.dataPinned}
+                        style={pinnedProps?.style}
+                        className={cn(
+                          SIZE_CELL_CLASS[size],
+                          ALIGN_CLASS[align],
+                          bordered && 'border-r last:border-r-0',
+                          pinnedProps?.className,
+                          meta?.className,
+                        )}
+                      >
+                        {header.isPlaceholder
+                          ? null
+                          : flexRender(header.column.columnDef.footer, header.getContext())}
+                      </TableCell>
+                    );
+                  })}
+                </TableRow>
+              ))}
+            </TableFooter>
+          ) : null}
         </table>
       </div>
 

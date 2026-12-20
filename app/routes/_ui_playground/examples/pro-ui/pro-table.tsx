@@ -7,6 +7,7 @@ import {
   ProTableView,
   SELECTION_COLUMN_ID,
   createSelectionColumn,
+  toast,
   type ColumnDef,
   type ProTableSize,
   type RowSelectionState,
@@ -111,6 +112,9 @@ const members: Member[] = [
 ];
 
 const previewMembers = members.slice(0, 4);
+const basicMembers: Member[] = previewMembers.map((item, idx) =>
+  idx === 2 ? { ...item, bio: '' } : item,
+);
 const emptyMembers: Member[] = [];
 
 const basicColumns: ColumnDef<Member>[] = [
@@ -148,7 +152,7 @@ const sortableColumns: ColumnDef<Member>[] = basicColumns.map((col) =>
 );
 
 function BasicAndSortingExample() {
-  return <ProTable columns={sortableColumns} data={previewMembers} />;
+  return <ProTable columns={sortableColumns} data={basicMembers} />;
 }
 
 const SELECTION_MODE_OPTIONS: SegmentedToggleOption<'checkbox' | 'radio'>[] = [
@@ -181,11 +185,11 @@ function SelectionExample() {
       <ProTable
         columns={selectionColumns}
         data={previewMembers}
-        getRowId={(row) => String(row.id)}
-        enableRowSelection={(row) => row.original.status !== 'disabled'}
         enableMultiRowSelection={mode === 'checkbox'}
-        state={{ rowSelection }}
+        enableRowSelection={(row) => row.original.status !== 'disabled'}
+        getRowId={(row) => String(row.id)}
         onRowSelectionChange={setRowSelection}
+        state={{ rowSelection }}
       />
     </div>
   );
@@ -193,21 +197,42 @@ function SelectionExample() {
 
 const pinningColumns: ColumnDef<Member>[] = [
   createSelectionColumn<Member>(),
-  { id: 'name', accessorKey: 'name', header: '姓名', size: 110 },
-  { id: 'department', accessorKey: 'department', header: '部门', size: 130 },
+  { id: 'name', accessorKey: 'name', header: '姓名', footer: '合计', size: 110 },
+  {
+    id: 'department',
+    accessorKey: 'department',
+    header: '部门',
+    footer: ({ table }) => `${table.getRowModel().rows.length} 人`,
+    size: 130,
+  },
   { id: 'role', accessorKey: 'role', header: '角色', size: 120 },
   { id: 'email', accessorKey: 'email', header: '邮箱', size: 200 },
   { id: 'bio', accessorKey: 'bio', header: '简介', size: 240, meta: { ellipsis: true } },
-  { id: 'score', accessorKey: 'score', header: '绩效分', size: 100, meta: { align: 'right' } },
+  {
+    id: 'score',
+    accessorKey: 'score',
+    header: '绩效分',
+    footer: ({ table }) => {
+      const rows = table.getRowModel().rows;
+      const avg = rows.reduce((sum, r) => sum + r.original.score, 0) / rows.length;
+      return `均分 ${avg.toFixed(1)}`;
+    },
+    size: 100,
+    meta: { align: 'right' },
+  },
   { id: 'updatedAt', accessorKey: 'updatedAt', header: '更新时间', size: 160 },
   {
     id: 'actions',
     header: '操作',
     size: 100,
     meta: { align: 'center' },
-    cell: () => (
+    cell: ({ row }) => (
       <div className="flex items-center justify-center gap-2 text-primary">
-        <button type="button" className="hover:underline">
+        <button
+          type="button"
+          className="cursor-pointer hover:underline"
+          onClick={() => toast.info(`编辑「${row.original.name}」`)}
+        >
           编辑
         </button>
       </div>
@@ -224,12 +249,12 @@ function PinningAndScrollExample() {
       initialState={{
         columnPinning: { left: [SELECTION_COLUMN_ID, 'name'], right: ['actions'] },
       }}
-      scroll={{ x: 1200, y: 240 }}
+      scroll={{ x: 1200, y: 260 }}
     />
   );
 }
 
-const SIZE_OPTIONS: { label: string; value: ProTableSize }[] = [
+const SIZE_OPTIONS: SegmentedToggleOption<ProTableSize>[] = [
   { label: '紧凑', value: 'sm' },
   { label: '默认', value: 'md' },
   { label: '宽松', value: 'lg' },
@@ -271,15 +296,15 @@ function AppearanceExample() {
       </div>
 
       <ProTable
+        bordered={bordered}
         columns={basicColumns}
         data={showEmpty ? emptyMembers : previewMembers}
-        size={size}
-        bordered={bordered}
         loading={loading}
         onRow={(row) => ({
           className: 'cursor-pointer',
           onClick: () => setClickedName(row.original.name),
         })}
+        size={size}
       />
     </div>
   );
@@ -353,35 +378,29 @@ export default function ProTableExamples() {
     <div className="space-y-6">
       <ExampleCard
         title="基础用法与排序"
-        description="默认关闭列排序，按列配置 enableSorting: true 即可开启；同时支持列对齐与超长省略。"
+        description="支持按列开启排序、列对齐、超长省略与空值占位。"
       >
         <BasicAndSortingExample />
       </ExampleCard>
 
-      <ExampleCard
-        title="行选择"
-        description="显式传入 createSelectionColumn()，配合原生 state.rowSelection 实现多选、单选与行禁用。"
-      >
+      <ExampleCard title="行选择" description="支持多选、单选及按条件禁用指定行。">
         <SelectionExample />
       </ExampleCard>
 
       <ExampleCard
-        title="固定列与固定表头"
-        description="通过 initialState.columnPinning 显式固定左右列，配合 scroll 实现表头吸顶与边缘阴影。"
+        title="固定列、固定表头与合计行"
+        description="支持左右列固定、表头吸顶与表尾吸底合计，横向滚动时显示边缘阴影。"
       >
         <PinningAndScrollExample />
       </ExampleCard>
 
-      <ExampleCard
-        title="外观与状态"
-        description="支持 size 密度切换、bordered 边框、loading 遮罩、默认 Empty 空态及 onRow 行事件。"
-      >
+      <ExampleCard title="外观与状态" description="支持密度、边框、加载遮罩、空态及行点击交互。">
         <AppearanceExample />
       </ExampleCard>
 
       <ExampleCard
         title="自定义组合（ProTableView）"
-        description="需要接入搜索过滤、列设置菜单等自定义工具栏时，可直接通过 useReactTable 创建实例并交给 ProTableView 渲染。"
+        description="通过 ProTableView 接入自定义工具栏，组合搜索过滤与列显隐。"
       >
         <CustomTableViewExample />
       </ExampleCard>

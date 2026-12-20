@@ -109,8 +109,8 @@ export function createSelectionColumn<T>(
   options: CreateSelectionColumnOptions = {},
 ): ColumnDef<T, unknown> {
   const { id = SELECTION_COLUMN_ID, size = 44 } = options;
-  // 抵消 ui/table.tsx 中 [&:has([role=checkbox])]:pr-0，保证居中对齐
-  const cellCenterFix = '[&:has([role=checkbox])]:px-2';
+  // 抵消 ui/table.tsx 中 [&:has([role=checkbox])]:pr-0，并统一多选/单选列内边距
+  const cellCenterFix = 'px-2 [&:has([role=checkbox])]:px-2';
 
   return {
     id,
