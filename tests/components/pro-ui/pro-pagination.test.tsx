@@ -1,11 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ProPagination } from '@/components/pro-ui';
 
 const getVisiblePages = (container: HTMLElement) =>
-  Array.from(container.querySelectorAll('[data-slot="pagination-link"]')).map(
+  Array.from(container.querySelectorAll('[data-slot="pro-pagination-page"]')).map(
     (el) => el.textContent,
   );
 
@@ -37,7 +37,7 @@ describe('ProPagination', () => {
     expect(screen.queryByText(/总共/)).not.toBeInTheDocument();
   });
 
-  it('navigates pages, clamps out-of-range current, and ignores clicking active page', async () => {
+  it('navigates pages with button semantics, clamps out-of-range current, and ignores active click', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
 
@@ -47,10 +47,13 @@ describe('ProPagination', () => {
 
     const prevButton = screen.getByRole('button', { name: '上一页' });
     const nextButton = screen.getByRole('button', { name: '下一页' });
+    const page1 = screen.getByRole('button', { name: '1' });
+
+    expect(page1.tagName).toBe('BUTTON');
     expect(prevButton).toBeDisabled();
     expect(nextButton).toBeEnabled();
 
-    await user.click(screen.getByRole('button', { name: '1' }));
+    await user.click(page1);
     expect(onChange).not.toHaveBeenCalled();
 
     await user.click(nextButton);
@@ -85,7 +88,63 @@ describe('ProPagination', () => {
     expect(getEllipsisCount(container)).toBe(1);
   });
 
-  it('supports hideOnSinglePage and disabled state', () => {
+  it('always resets current page to 1 when pageSize changes and supports custom options', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    const { rerender } = render(
+      <ProPagination
+        current={2}
+        pageSize={10}
+        total={100}
+        pageSizeOptions={[10, 20, 50]}
+        onChange={onChange}
+      />,
+    );
+
+    await user.click(screen.getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: '20 条/页' }));
+
+    expect(onChange).toHaveBeenCalledWith(1, 20);
+
+    rerender(<ProPagination current={1} pageSize={15} total={100} pageSizeOptions={[10, 20]} />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('15 条/页');
+
+    rerender(<ProPagination current={1} pageSize={10} total={100} showSizeChanger={false} />);
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  });
+
+  it('supports quick jumper with Enter, blur, digit filtering, and clamping', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    const { rerender } = render(
+      <ProPagination current={2} pageSize={10} total={85} onChange={onChange} />,
+    );
+    expect(screen.queryByRole('textbox', { name: '跳转页码' })).not.toBeInTheDocument();
+
+    rerender(
+      <ProPagination current={2} pageSize={10} total={85} showQuickJumper onChange={onChange} />,
+    );
+
+    const input = screen.getByRole('textbox', { name: '跳转页码' });
+    await user.type(input, 'a5b{Enter}');
+    expect(onChange).toHaveBeenLastCalledWith(5, 10);
+    expect(input).toHaveValue('');
+
+    await user.type(input, '999');
+    await user.tab();
+    expect(onChange).toHaveBeenLastCalledWith(9, 10);
+    expect(input).toHaveValue('');
+
+    onChange.mockClear();
+    await user.type(input, '2{Enter}');
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue('');
+  });
+
+  it('supports size, align, hideOnSinglePage, and disabled state', async () => {
+    const user = userEvent.setup();
     const onChange = vi.fn();
 
     const { container, rerender } = render(
@@ -93,39 +152,32 @@ describe('ProPagination', () => {
     );
     expect(container).toBeEmptyDOMElement();
 
-    rerender(<ProPagination current={2} pageSize={10} total={50} disabled onChange={onChange} />);
-    expect(screen.getByRole('button', { name: '上一页' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: '下一页' })).toBeDisabled();
-    const page3 = screen.getByRole('button', { name: '3' });
-    expect(page3).toHaveAttribute('aria-disabled', 'true');
-
-    fireEvent.click(page3);
-    expect(onChange).not.toHaveBeenCalled();
-  });
-
-  it('changes page size and resets current page when out of bounds', async () => {
-    const user = userEvent.setup();
-    const onChange = vi.fn();
-    const onShowSizeChange = vi.fn();
-
-    const { rerender } = render(
+    rerender(
       <ProPagination
-        current={4}
+        align="center"
+        current={2}
+        disabled
         pageSize={10}
-        total={45}
-        pageSizeOptions={[10, 20, 50]}
+        showQuickJumper
+        size="sm"
+        total={50}
         onChange={onChange}
-        onShowSizeChange={onShowSizeChange}
       />,
     );
 
-    await user.click(screen.getByRole('combobox'));
-    await user.click(await screen.findByRole('option', { name: '50 条/页' }));
+    const nav = screen.getByRole('navigation', { name: '分页导航' });
+    expect(nav).toHaveAttribute('data-size', 'sm');
+    expect(nav).toHaveClass('justify-center');
 
-    expect(onShowSizeChange).toHaveBeenCalledWith(1, 50);
-    expect(onChange).toHaveBeenCalledWith(1, 50);
+    expect(screen.getByRole('button', { name: '上一页' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: '下一页' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: '3' })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: '跳转页码' })).toBeDisabled();
 
-    rerender(<ProPagination current={1} pageSize={10} total={45} showSizeChanger={false} />);
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '3' }));
+    expect(onChange).not.toHaveBeenCalled();
+
+    rerender(<ProPagination align="left" current={1} pageSize={10} total={50} />);
+    expect(screen.getByRole('navigation', { name: '分页导航' })).toHaveClass('justify-start');
   });
 });

@@ -1,10 +1,10 @@
+import { usePagination } from 'ahooks';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { ProPagination, ProTable, proConfirm, toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
 import { ModalActionType } from '@/constants';
-import { usePagination } from '@/hooks';
 import { fastAPI } from '@/services';
 
 import { getTaskColumns } from './components/task-columns';
@@ -17,16 +17,18 @@ export default function TaskPage() {
   const [search, setSearch] = useState<TaskSearchValue>({});
 
   const { data, loading, pagination, refresh } = usePagination(
-    ['task', 'list'],
-    async ({ current, pageSize, ...rest }) => {
+    async ({ current, pageSize }) => {
       const res = await fastAPI.Task.getTasks({
         page: current,
         pageSize,
-        ...rest,
+        ...search,
       });
       return { total: res.total, list: res.data };
     },
-    { params: search },
+    {
+      defaultPageSize: 20,
+      refreshDeps: [search],
+    },
   );
 
   const taskFormDialog = useTaskFormDialog({

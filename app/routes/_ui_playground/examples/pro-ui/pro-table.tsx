@@ -1,15 +1,33 @@
+import { getCoreRowModel, getFilteredRowModel, useReactTable } from '@tanstack/react-table';
+import { SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 
 import {
   ProTable,
+  ProTableView,
+  SELECTION_COLUMN_ID,
+  createSelectionColumn,
   type ColumnDef,
   type ProTableSize,
   type RowSelectionState,
+  type VisibilityState,
 } from '@/components/pro-ui';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 import { ExampleCard } from '../../components/example-card';
+import { SegmentedToggle, type SegmentedToggleOption } from '../../components/segmented-toggle';
 
 type Member = {
   id: number;
@@ -92,6 +110,9 @@ const members: Member[] = [
   },
 ];
 
+const previewMembers = members.slice(0, 4);
+const emptyMembers: Member[] = [];
+
 const basicColumns: ColumnDef<Member>[] = [
   { accessorKey: 'name', header: '姓名', size: 100 },
   { accessorKey: 'department', header: '部门', size: 120 },
@@ -104,7 +125,7 @@ const basicColumns: ColumnDef<Member>[] = [
   {
     accessorKey: 'score',
     header: '绩效分',
-    size: 90,
+    size: 100,
     meta: { align: 'right' },
   },
   {
@@ -120,9 +141,22 @@ const basicColumns: ColumnDef<Member>[] = [
   },
 ];
 
-function BasicExample() {
-  return <ProTable columns={basicColumns} data={members.slice(0, 4)} />;
+const sortableColumns: ColumnDef<Member>[] = basicColumns.map((col) =>
+  'accessorKey' in col && (col.accessorKey === 'name' || col.accessorKey === 'score')
+    ? { ...col, enableSorting: true }
+    : col,
+);
+
+function BasicAndSortingExample() {
+  return <ProTable columns={sortableColumns} data={previewMembers} />;
 }
+
+const SELECTION_MODE_OPTIONS: SegmentedToggleOption<'checkbox' | 'radio'>[] = [
+  { label: '多选', value: 'checkbox' },
+  { label: '单选', value: 'radio' },
+];
+
+const selectionColumns: ColumnDef<Member>[] = [createSelectionColumn<Member>(), ...basicColumns];
 
 function SelectionExample() {
   const [mode, setMode] = useState<'checkbox' | 'radio'>('checkbox');
@@ -138,35 +172,19 @@ function SelectionExample() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            size="sm"
-            variant={mode === 'checkbox' ? 'default' : 'outline'}
-            onClick={() => switchMode('checkbox')}
-          >
-            多选（Checkbox）
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={mode === 'radio' ? 'default' : 'outline'}
-            onClick={() => switchMode('radio')}
-          >
-            单选（Radio）
-          </Button>
-        </div>
+        <SegmentedToggle options={SELECTION_MODE_OPTIONS} value={mode} onChange={switchMode} />
         <div className="text-sm text-muted-foreground">
           已选 ID：{selectedIds.length > 0 ? selectedIds.join(', ') : '无'}
         </div>
       </div>
 
       <ProTable
-        columns={basicColumns}
-        data={members.slice(0, 4)}
+        columns={selectionColumns}
+        data={previewMembers}
+        getRowId={(row) => String(row.id)}
         enableRowSelection={(row) => row.original.status !== 'disabled'}
         enableMultiRowSelection={mode === 'checkbox'}
-        rowSelection={rowSelection}
+        state={{ rowSelection }}
         onRowSelectionChange={setRowSelection}
       />
     </div>
@@ -174,12 +192,13 @@ function SelectionExample() {
 }
 
 const pinningColumns: ColumnDef<Member>[] = [
+  createSelectionColumn<Member>(),
   { id: 'name', accessorKey: 'name', header: '姓名', size: 110 },
   { id: 'department', accessorKey: 'department', header: '部门', size: 130 },
   { id: 'role', accessorKey: 'role', header: '角色', size: 120 },
   { id: 'email', accessorKey: 'email', header: '邮箱', size: 200 },
   { id: 'bio', accessorKey: 'bio', header: '简介', size: 240, meta: { ellipsis: true } },
-  { id: 'score', accessorKey: 'score', header: '绩效分', size: 90, meta: { align: 'right' } },
+  { id: 'score', accessorKey: 'score', header: '绩效分', size: 100, meta: { align: 'right' } },
   { id: 'updatedAt', accessorKey: 'updatedAt', header: '更新时间', size: 160 },
   {
     id: 'actions',
@@ -201,63 +220,59 @@ function PinningAndScrollExample() {
     <ProTable
       columns={pinningColumns}
       data={members}
-      enableRowSelection
-      columnPinning={{ left: ['name'], right: ['actions'] }}
-      scroll={{ x: 1150, y: 240 }}
+      getRowId={(row) => String(row.id)}
+      initialState={{
+        columnPinning: { left: [SELECTION_COLUMN_ID, 'name'], right: ['actions'] },
+      }}
+      scroll={{ x: 1200, y: 240 }}
     />
   );
 }
 
 const SIZE_OPTIONS: { label: string; value: ProTableSize }[] = [
-  { label: '紧凑 (sm)', value: 'sm' },
-  { label: '默认 (md)', value: 'md' },
-  { label: '宽松 (lg)', value: 'lg' },
+  { label: '紧凑', value: 'sm' },
+  { label: '默认', value: 'md' },
+  { label: '宽松', value: 'lg' },
 ];
 
 function AppearanceExample() {
   const [size, setSize] = useState<ProTableSize>('md');
   const [bordered, setBordered] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [clickedName, setClickedName] = useState<string>('');
+  const [showEmpty, setShowEmpty] = useState(false);
+  const [clickedName, setClickedName] = useState('');
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        {SIZE_OPTIONS.map((item) => (
-          <Button
-            key={item.value}
-            type="button"
-            size="sm"
-            variant={size === item.value ? 'default' : 'outline'}
-            onClick={() => setSize(item.value)}
-          >
-            {item.label}
-          </Button>
-        ))}
-        <Button
-          type="button"
-          size="sm"
-          variant={bordered ? 'default' : 'outline'}
-          onClick={() => setBordered((v) => !v)}
-        >
-          边框：{bordered ? '开' : '关'}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={loading ? 'default' : 'outline'}
-          onClick={() => setLoading((v) => !v)}
-        >
-          加载态：{loading ? '开' : '关'}
-        </Button>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-muted-foreground">尺寸</span>
+          <SegmentedToggle options={SIZE_OPTIONS} value={size} onChange={setSize} />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Label className="cursor-pointer gap-2 font-normal">
+            <Switch size="sm" checked={bordered} onCheckedChange={setBordered} />
+            边框
+          </Label>
+          <Label className="cursor-pointer gap-2 font-normal">
+            <Switch size="sm" checked={loading} onCheckedChange={setLoading} />
+            加载态
+          </Label>
+          <Label className="cursor-pointer gap-2 font-normal">
+            <Switch size="sm" checked={showEmpty} onCheckedChange={setShowEmpty} />
+            空数据
+          </Label>
+        </div>
+
         {clickedName ? (
-          <span className="text-sm text-muted-foreground">最近点击行：{clickedName}</span>
+          <span className="ml-auto text-sm text-muted-foreground">最近点击行：{clickedName}</span>
         ) : null}
       </div>
 
       <ProTable
         columns={basicColumns}
-        data={members.slice(0, 4)}
+        data={showEmpty ? emptyMembers : previewMembers}
         size={size}
         bordered={bordered}
         loading={loading}
@@ -270,35 +285,105 @@ function AppearanceExample() {
   );
 }
 
+function CustomTableViewExample() {
+  const [globalFilter, setGlobalFilter] = useState('');
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+
+  const table = useReactTable({
+    data: members,
+    columns: basicColumns,
+    enableSorting: false,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    state: { globalFilter, columnVisibility },
+    onGlobalFilterChange: setGlobalFilter,
+    onColumnVisibilityChange: setColumnVisibility,
+  });
+
+  const visibleCount = table.getVisibleLeafColumns().length;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Input
+          value={globalFilter}
+          onChange={(e) => setGlobalFilter(e.target.value)}
+          placeholder="搜索姓名、部门或简介..."
+          className="max-w-64"
+        />
+
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button type="button" variant="outline" size="sm" />}>
+            <SlidersHorizontal />
+            列设置
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-36">
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>显示列</DropdownMenuLabel>
+              {table
+                .getAllLeafColumns()
+                .filter((column) => column.getCanHide())
+                .map((column) => {
+                  const visible = column.getIsVisible();
+                  return (
+                    <DropdownMenuCheckboxItem
+                      key={column.id}
+                      checked={visible}
+                      disabled={visible && visibleCount <= 1}
+                      onCheckedChange={(checked) => column.toggleVisibility(Boolean(checked))}
+                    >
+                      {typeof column.columnDef.header === 'string'
+                        ? column.columnDef.header
+                        : column.id}
+                    </DropdownMenuCheckboxItem>
+                  );
+                })}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      <ProTableView table={table} />
+    </div>
+  );
+}
+
 export default function ProTableExamples() {
   return (
     <div className="space-y-6">
       <ExampleCard
-        title="基础用法"
-        description="基于 TanStack ColumnDef，通过 column.meta 配置列对齐与超长省略。"
+        title="基础用法与排序"
+        description="默认关闭列排序，按列配置 enableSorting: true 即可开启；同时支持列对齐与超长省略。"
       >
-        <BasicExample />
+        <BasicAndSortingExample />
       </ExampleCard>
 
       <ExampleCard
         title="行选择"
-        description="采用 TanStack rowSelection 状态模型，支持多选、单选及行禁用（停用成员不可选）。"
+        description="显式传入 createSelectionColumn()，配合原生 state.rowSelection 实现多选、单选与行禁用。"
       >
         <SelectionExample />
       </ExampleCard>
 
       <ExampleCard
         title="固定列与固定表头"
-        description="通过 columnPinning 固定左右列，配合 scroll 实现横向/纵向滚动与边缘阴影。"
+        description="通过 initialState.columnPinning 显式固定左右列，配合 scroll 实现表头吸顶与边缘阴影。"
       >
         <PinningAndScrollExample />
       </ExampleCard>
 
       <ExampleCard
-        title="外观与交互"
-        description="支持 size 密度切换、bordered 边框、loading 遮罩及 onRow 行事件。"
+        title="外观与状态"
+        description="支持 size 密度切换、bordered 边框、loading 遮罩、默认 Empty 空态及 onRow 行事件。"
       >
         <AppearanceExample />
+      </ExampleCard>
+
+      <ExampleCard
+        title="自定义组合（ProTableView）"
+        description="需要接入搜索过滤、列设置菜单等自定义工具栏时，可直接通过 useReactTable 创建实例并交给 ProTableView 渲染。"
+      >
+        <CustomTableViewExample />
       </ExampleCard>
     </div>
   );

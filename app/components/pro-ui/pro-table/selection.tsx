@@ -6,6 +6,13 @@ import type React from 'react';
 
 import { SELECTION_COLUMN_ID } from './types';
 
+export type CreateSelectionColumnOptions = {
+  /** 自定义选择列 ID，默认 'select' */
+  id?: string;
+  /** 自定义列宽，默认 44 */
+  size?: number;
+};
+
 type SelectionCheckboxProps = {
   'aria-label': string;
   checked: boolean;
@@ -97,32 +104,26 @@ function SelectionRadio({
   );
 }
 
-/** 检查列定义中是否已存在指定 ID 的选择列，避免重复自动注入 */
-export function hasSelectionColumn<T>(columns: ColumnDef<T, any>[]): boolean {
-  return columns.some((column) => {
-    if (column.id === SELECTION_COLUMN_ID) return true;
-    if ('columns' in column && Array.isArray(column.columns)) {
-      return hasSelectionColumn(column.columns);
-    }
-    return false;
-  });
-}
-
-/** 构造自动注入的选择列（多选用 Checkbox，单选用 Radio） */
-export function createSelectionColumn<T>(singleSelect: boolean): ColumnDef<T, unknown> {
+/** 构造行选择列定义，自动依据 table.options.enableMultiRowSelection 切换多选 Checkbox / 单选 Radio */
+export function createSelectionColumn<T>(
+  options: CreateSelectionColumnOptions = {},
+): ColumnDef<T, unknown> {
+  const { id = SELECTION_COLUMN_ID, size = 44 } = options;
   // 抵消 ui/table.tsx 中 [&:has([role=checkbox])]:pr-0，保证居中对齐
   const cellCenterFix = '[&:has([role=checkbox])]:px-2';
 
   return {
-    id: SELECTION_COLUMN_ID,
-    size: 44,
+    id,
+    size,
+    enableSorting: false,
     meta: {
       align: 'center',
       className: cellCenterFix,
       headerClassName: cellCenterFix,
     },
     header: ({ table }) => {
-      if (singleSelect) return null;
+      if (table.options.enableMultiRowSelection === false) return null;
+
       const selectableRows = table.getRowModel().rows.filter((row) => row.getCanSelect());
       const allSelected = selectableRows.length > 0 && table.getIsAllRowsSelected();
       const someSelected = table.getIsSomeRowsSelected() && !allSelected;
@@ -137,8 +138,8 @@ export function createSelectionColumn<T>(singleSelect: boolean): ColumnDef<T, un
         />
       );
     },
-    cell: ({ row }) => {
-      if (singleSelect) {
+    cell: ({ row, table }) => {
+      if (table.options.enableMultiRowSelection === false) {
         return (
           <SelectionRadio
             aria-label="选择当前行"

@@ -1,8 +1,6 @@
-import type { Column, ColumnPinningState } from '@tanstack/react-table';
+import type { Column } from '@tanstack/react-table';
 import { cn } from 'cn';
 import { type CSSProperties, type RefObject, useEffect, useState } from 'react';
-
-import { SELECTION_COLUMN_ID } from './types';
 
 type ScrollShadowState = {
   canScrollLeft: boolean;
@@ -60,29 +58,6 @@ export function useScrollShadow(
   return shadow;
 }
 
-/** 当自动注入选择列且存在左固定列时，将选择列自动补位到左固定首位，防止被业务列反超 */
-export function resolveColumnPinning(
-  columnPinning: ColumnPinningState,
-  autoInjectedSelection: boolean,
-): ColumnPinningState {
-  if (!autoInjectedSelection) return columnPinning;
-
-  const left = columnPinning.left ?? [];
-  const right = columnPinning.right ?? [];
-  if (
-    left.length === 0 ||
-    left.includes(SELECTION_COLUMN_ID) ||
-    right.includes(SELECTION_COLUMN_ID)
-  ) {
-    return columnPinning;
-  }
-
-  return {
-    ...columnPinning,
-    left: [SELECTION_COLUMN_ID, ...left],
-  };
-}
-
 type PinnedCellOptions = {
   canScrollLeft: boolean;
   canScrollRight: boolean;
@@ -124,7 +99,7 @@ export function getPinnedCellProps<T>(
   const className = cn(
     isHeader
       ? 'z-30 bg-muted'
-      : 'z-10 bg-background group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted',
+      : 'z-10 bg-background transition-colors group-hover/row:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] group-data-[state=selected]/row:bg-muted',
     isLastLeft &&
       canScrollLeft &&
       'after:pointer-events-none after:absolute after:top-0 after:-right-3 after:bottom-0 after:w-3 after:shadow-[inset_10px_0_8px_-8px_rgba(0,0,0,0.12)] dark:after:shadow-[inset_10px_0_8px_-8px_rgba(0,0,0,0.45)]',

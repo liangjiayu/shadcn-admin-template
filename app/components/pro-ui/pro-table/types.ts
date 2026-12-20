@@ -1,14 +1,7 @@
-import type {
-  ColumnDef,
-  ColumnPinningState,
-  OnChangeFn,
-  Row,
-  RowData,
-  RowSelectionState,
-} from '@tanstack/react-table';
+import type { Row, RowData, Table, TableOptions } from '@tanstack/react-table';
 import type React from 'react';
 
-/** 自动注入的选择列默认 ID */
+/** 选择列默认 ID */
 export const SELECTION_COLUMN_ID = 'select';
 
 /** 列对齐方式 */
@@ -42,21 +35,19 @@ declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> extends ProTableColumnMeta {}
 }
 
-export type ProTableProps<T> = {
+/** 纯视图层组件属性，消费 TanStack Table 实例 */
+export type ProTableViewProps<T> = {
   bordered?: boolean;
   className?: string;
-  columnPinning?: ColumnPinningState;
-  columns: ColumnDef<T, any>[];
-  data: T[];
-  emptyText?: React.ReactNode;
-  enableMultiRowSelection?: boolean | ((row: Row<T>) => boolean);
-  enableRowSelection?: boolean | ((row: Row<T>) => boolean);
-  getRowId?: (row: T, index: number) => string;
+  empty?: React.ReactNode;
   loading?: boolean;
-  onColumnPinningChange?: OnChangeFn<ColumnPinningState>;
   onRow?: (row: Row<T>) => React.ComponentProps<'tr'>;
-  onRowSelectionChange?: OnChangeFn<RowSelectionState>;
-  rowSelection?: RowSelectionState;
   scroll?: ProTableScroll;
   size?: ProTableSize;
+  table: Table<T>;
 };
+
+/** 开箱即用表格属性：原生继承 TanStack TableOptions，叠加视图层配置 */
+export type ProTableProps<T> = Omit<TableOptions<T>, 'getCoreRowModel'> & {
+  getCoreRowModel?: TableOptions<T>['getCoreRowModel'];
+} & Omit<ProTableViewProps<T>, 'table'>;
