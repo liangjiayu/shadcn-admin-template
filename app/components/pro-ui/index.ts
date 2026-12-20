@@ -11,6 +11,40 @@ export type {
   ModalSize,
   ModalType,
 } from './modal';
+export {
+  ProForm,
+  ProFormCheckbox,
+  ProFormCheckboxGroup,
+  ProFormField,
+  ProFormGroup,
+  ProFormInput,
+  ProFormNumber,
+  ProFormPassword,
+  ProFormRadioGroup,
+  ProFormSelect,
+  ProFormSwitch,
+  ProFormTextarea,
+} from './pro-form';
+export type {
+  ProFormCheckboxGroupProps,
+  ProFormCheckboxProps,
+  ProFormControlProps,
+  ProFormFieldComponentProps,
+  ProFormFieldProps,
+  ProFormFieldRender,
+  ProFormGroupProps,
+  ProFormInputProps,
+  ProFormLabelAlign,
+  ProFormLayout,
+  ProFormNumberProps,
+  ProFormOption,
+  ProFormPasswordProps,
+  ProFormProps,
+  ProFormRadioGroupProps,
+  ProFormSelectProps,
+  ProFormSwitchProps,
+  ProFormTextareaProps,
+} from './pro-form';
 export { ProPagination } from './pro-pagination';
 export type { ProPaginationAlign, ProPaginationProps, ProPaginationSize } from './pro-pagination';
 export { ProTable, ProTableView, SELECTION_COLUMN_ID, createSelectionColumn } from './pro-table';

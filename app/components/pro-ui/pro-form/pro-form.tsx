@@ -1,5 +1,4 @@
-import { cn } from 'cn';
-import { useMemo, useRef, type ComponentProps } from 'react';
+import { useMemo, useRef, type ComponentProps, type CSSProperties } from 'react';
 import {
   FormProvider,
   type FieldValues,
@@ -9,7 +8,7 @@ import {
 } from 'react-hook-form';
 
 import { ProFormContext } from './context';
-import type { ProFormLayout } from './types';
+import type { ProFormLabelAlign, ProFormLayout } from './types';
 
 export type ProFormProps<T extends FieldValues, TOutput extends FieldValues = T> = Omit<
   ComponentProps<'form'>,
@@ -19,6 +18,10 @@ export type ProFormProps<T extends FieldValues, TOutput extends FieldValues = T>
   onSubmit: SubmitHandler<TOutput>;
   onInvalid?: SubmitErrorHandler<T>;
   layout?: ProFormLayout;
+  labelWidth?: number | string;
+  labelAlign?: ProFormLabelAlign;
+  /** 仅在 horizontal 布局下显示标签冒号，默认开启。 */
+  colon?: boolean;
   disabled?: boolean;
 };
 
@@ -27,6 +30,9 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
   onSubmit,
   onInvalid,
   layout = 'vertical',
+  labelWidth = 100,
+  labelAlign = 'right',
+  colon = true,
   disabled = false,
   children,
   className,
@@ -36,7 +42,18 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
   const lock = useRef(false);
   const submitting = form.formState.isSubmitting;
   const locked = disabled || submitting || form.formState.disabled;
-  const context = useMemo(() => ({ layout, disabled: locked }), [layout, locked]);
+  const resolvedLabelWidth = typeof labelWidth === 'number' ? `${labelWidth}px` : labelWidth;
+
+  const context = useMemo(
+    () => ({
+      layout,
+      labelWidth,
+      labelAlign,
+      colon,
+      disabled: locked,
+    }),
+    [layout, labelWidth, labelAlign, colon, locked],
+  );
 
   return (
     <FormProvider {...form}>
@@ -59,10 +76,8 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
         >
           <fieldset
             disabled={locked}
-            className={cn(
-              'flex min-w-0 flex-col gap-5 border-0 p-0',
-              layout === 'inline' && 'flex-row flex-wrap items-start gap-4',
-            )}
+            style={{ '--pro-form-label-width': resolvedLabelWidth } as CSSProperties}
+            className="flex min-w-0 flex-col gap-5 border-0 p-0"
           >
             {children}
           </fieldset>
