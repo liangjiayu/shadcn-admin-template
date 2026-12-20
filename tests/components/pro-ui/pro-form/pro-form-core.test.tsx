@@ -5,7 +5,13 @@ import { useForm } from 'react-hook-form';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { ProForm, ProFormField, ProFormGroup, ProFormInput } from '@/components/pro-ui';
+import {
+  ProForm,
+  ProFormField,
+  ProFormGroup,
+  ProFormInput,
+  ProFormItem,
+} from '@/components/pro-ui';
 import { Input } from '@/components/ui/input';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
@@ -41,6 +47,43 @@ function TooltipDisabledDemo() {
         />
       </ProForm>
     </TooltipProvider>
+  );
+}
+
+function HorizontalItemDemo() {
+  const form = useForm({ defaultValues: { inline: '' } });
+
+  return (
+    <ProForm form={form} onSubmit={vi.fn()} layout="horizontal">
+      <ProFormItem
+        label="自定义项"
+        htmlFor="custom-input"
+        required
+        description="静态说明"
+        error="自定义错误"
+      >
+        <input id="custom-input" />
+      </ProFormItem>
+      <ProFormItem>
+        <button type="submit">提交</button>
+      </ProFormItem>
+      <ProFormItem label={false}>
+        <span>全宽内容</span>
+      </ProFormItem>
+      <ProFormInput control={form.control} name="inline" label={false} />
+    </ProForm>
+  );
+}
+
+function VerticalItemDemo() {
+  const form = useForm({ defaultValues: {} });
+
+  return (
+    <ProForm form={form} onSubmit={vi.fn()} layout="vertical">
+      <ProFormItem>
+        <button type="submit">提交</button>
+      </ProFormItem>
+    </ProForm>
   );
 }
 
@@ -204,5 +247,31 @@ describe('ProForm core', () => {
     await user.hover(trigger);
 
     expect(await screen.findByText('编码创建后不可修改')).toBeInTheDocument();
+  });
+
+  it('handles ProFormItem placeholder alignment, label={false}, and standalone props', () => {
+    const { container } = render(<HorizontalItemDemo />);
+    const fieldset = container.querySelector('fieldset');
+    const fields = container.querySelectorAll('[data-slot="field"]');
+
+    expect(fieldset).toHaveStyle('--pro-form-label-width: 100px');
+
+    expect(screen.getByLabelText(/自定义项/)).toHaveAttribute('id', 'custom-input');
+    expect(screen.getByText('静态说明')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('自定义错误');
+    expect(fields[0]).toHaveAttribute('data-invalid', 'true');
+
+    expect(fields[1]?.querySelector('[data-slot="pro-form-label-placeholder"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    expect(fields[2]?.querySelector('[data-slot="pro-form-label-placeholder"]')).toBeNull();
+    expect(fields[3]?.querySelector('[data-slot="pro-form-label-placeholder"]')).toBeNull();
+  });
+
+  it('does not render label placeholder in vertical layout', () => {
+    const { container } = render(<VerticalItemDemo />);
+
+    expect(container.querySelector('[data-slot="pro-form-label-placeholder"]')).toBeNull();
   });
 });

@@ -4,7 +4,7 @@ import type { ProFormLabelAlign, ProFormLayout } from './types';
 
 export type ProFormContextValue = {
   layout: ProFormLayout;
-  labelWidth: number | string;
+  labelWidth: number;
   labelAlign: ProFormLabelAlign;
   colon: boolean;
   disabled: boolean;

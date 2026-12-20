@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { cn } from 'cn';
+import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -9,16 +9,19 @@ import {
   ProFormCheckbox,
   ProFormCheckboxGroup,
   ProFormInput,
+  ProFormItem,
   ProFormNumber,
   ProFormPassword,
   ProFormRadioGroup,
   ProFormSelect,
   ProFormSwitch,
   ProFormTextarea,
+  toast,
   type ProFormLayout,
   type ProFormOption,
 } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 
 import { ExampleCard } from '../../components/example-card';
 import { SegmentedToggle, type SegmentedToggleOption } from '../../components/segmented-toggle';
@@ -86,18 +89,58 @@ const DEFAULT_VALUES: Partial<FormValues> = {
   bio: '',
 };
 
+const SAMPLE_VALUES: FormValues = {
+  username: 'zhangsan',
+  password: 'Pass@2026',
+  age: 28,
+  role: 'editor',
+  tags: ['core', 'analytics'],
+  gender: 'male',
+  permissions: ['read', 'write'],
+  enabled: true,
+  agree: true,
+  bio: '负责核心业务模块与数据看板的日常维护与需求交付。',
+};
+
+type SubmitResponse = {
+  id: string;
+  submittedAt: string;
+  data: FormValues;
+};
+
+async function submitUserForm(values: FormValues): Promise<SubmitResponse> {
+  await new Promise((resolve) => window.setTimeout(resolve, 1000));
+  return {
+    id: `usr_${Date.now().toString(36)}`,
+    submittedAt: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+    data: values,
+  };
+}
+
 export default function ProFormExamples() {
   const [layout, setLayout] = useState<ProFormLayout>('vertical');
-  const [result, setResult] = useState<FormValues | null>(null);
+  const [result, setResult] = useState<SubmitResponse | null>(null);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: DEFAULT_VALUES as FormValues,
   });
+  const { isSubmitting } = form.formState;
+
+  const handleSubmit = async (values: FormValues) => {
+    const response = await submitUserForm(values);
+    setResult(response);
+    toast.success(`用户「${values.username}」创建成功`);
+  };
+
+  const handleFillSample = () => {
+    form.reset(SAMPLE_VALUES, { keepDefaultValues: true });
+    setResult(null);
+  };
 
   return (
     <ExampleCard
       title="基础表单"
-      description="展示已封装的全部常用表单控件，支持 React Hook Form 与 Zod 校验，以及垂直/水平布局切换。"
+      description="展示已封装的全部常用表单控件，支持 React Hook Form 与 Zod 校验，以及垂直/水平布局切换与异步提交锁定。"
     >
       <div className="max-w-xl space-y-5">
         <div className="flex items-center gap-2">
@@ -107,9 +150,10 @@ export default function ProFormExamples() {
         <ProForm
           form={form}
           layout={layout}
-          onSubmit={(values) => setResult(values)}
+          onSubmit={handleSubmit}
+          onInvalid={() => toast.error('请先完善表单必填项')}
           onReset={() => {
-            form.reset();
+            form.reset(DEFAULT_VALUES as FormValues);
             setResult(null);
           }}
         >
@@ -190,21 +234,26 @@ export default function ProFormExamples() {
             description="选填，最多 200 字。"
             placeholder="介绍一下负责的业务范围"
           />
-          <div
-            className={cn(
-              'flex items-center gap-2 pt-1',
-              layout === 'horizontal' && 'md:pl-[calc(var(--pro-form-label-width)+0.75rem)]',
-            )}
-          >
-            <Button type="submit">提交</Button>
-            <Button type="reset" variant="outline">
-              重置
-            </Button>
-          </div>
+          <ProFormItem>
+            <div className="flex items-center gap-2 pt-1">
+              <Button type="submit">
+                {isSubmitting && <Spinner />}
+                {isSubmitting ? '提交中...' : '提交'}
+              </Button>
+              <Button type="reset" variant="outline">
+                重置
+              </Button>
+              <Button type="button" variant="outline" onClick={handleFillSample}>
+                填充示例
+              </Button>
+            </div>
+          </ProFormItem>
         </ProForm>
         {result && (
           <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-3">
-            <div className="text-xs font-medium text-muted-foreground">提交结果</div>
+            <div className="text-xs font-medium text-muted-foreground">
+              POST /api/users 响应结果
+            </div>
             <pre className="overflow-x-auto text-xs leading-5">
               {JSON.stringify(result, null, 2)}
             </pre>

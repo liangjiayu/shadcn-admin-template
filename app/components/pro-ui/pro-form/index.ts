@@ -4,6 +4,8 @@ export { ProFormField } from './pro-form-field';
 export type { ProFormFieldComponentProps } from './pro-form-field';
 export { ProFormGroup } from './pro-form-group';
 export type { ProFormGroupProps } from './pro-form-group';
+export { ProFormItem } from './pro-form-item';
+export type { ProFormItemProps } from './pro-form-item';
 export { ProFormCheckbox } from './fields/pro-form-checkbox';
 export type { ProFormCheckboxProps } from './fields/pro-form-checkbox';
 export { ProFormCheckboxGroup } from './fields/pro-form-checkbox-group';

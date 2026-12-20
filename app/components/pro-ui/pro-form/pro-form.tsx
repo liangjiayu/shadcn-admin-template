@@ -18,7 +18,7 @@ export type ProFormProps<T extends FieldValues, TOutput extends FieldValues = T>
   onSubmit: SubmitHandler<TOutput>;
   onInvalid?: SubmitErrorHandler<T>;
   layout?: ProFormLayout;
-  labelWidth?: number | string;
+  labelWidth?: number;
   labelAlign?: ProFormLabelAlign;
   /** 仅在 horizontal 布局下显示标签冒号，默认开启。 */
   colon?: boolean;
@@ -42,7 +42,6 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
   const lock = useRef(false);
   const submitting = form.formState.isSubmitting;
   const locked = disabled || submitting || form.formState.disabled;
-  const resolvedLabelWidth = typeof labelWidth === 'number' ? `${labelWidth}px` : labelWidth;
 
   const context = useMemo(
     () => ({
@@ -76,7 +75,7 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
         >
           <fieldset
             disabled={locked}
-            style={{ '--pro-form-label-width': resolvedLabelWidth } as CSSProperties}
+            style={{ '--pro-form-label-width': `${labelWidth}px` } as CSSProperties}
             className="flex min-w-0 flex-col gap-5 border-0 p-0"
           >
             {children}
