@@ -28,7 +28,7 @@ export function ProFormCheckbox<T extends FieldValues = FieldValues>({
         const inputId = hasInlineLabel ? `${controlProps.id}-control` : controlProps.id;
 
         return (
-          <div className="flex min-h-8 items-center gap-2">
+          <div className="flex items-center gap-2 group-data-[layout=horizontal]/field:md:pt-1.5">
             <Checkbox
               {...fieldProps}
               {...controlProps}

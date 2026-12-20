@@ -127,7 +127,6 @@ export default function ProFormExamples() {
             name="password"
             label="初始密码"
             required
-            allowClear
             placeholder="请输入至少 6 位密码"
           />
           <ProFormNumber

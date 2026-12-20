@@ -52,7 +52,7 @@ describe('ProForm fields', () => {
             placeholder="请输入用户名"
             allowClear
           />
-          <ProFormPassword control={form.control} name="password" label="密码" allowClear />
+          <ProFormPassword control={form.control} name="password" label="密码" />
           <ProFormTextarea
             control={form.control}
             name="bio"

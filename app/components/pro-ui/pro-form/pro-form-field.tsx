@@ -55,6 +55,7 @@ export function ProFormField<T extends FieldValues = FieldValues>({
 
   return (
     <Field
+      data-layout={layout}
       data-invalid={fieldState.invalid}
       data-disabled={isDisabled}
       className={cn(
@@ -114,7 +115,9 @@ export function ProFormField<T extends FieldValues = FieldValues>({
           )}
         </div>
       )}
-      <FieldContent className={cn('min-w-0', layout === 'horizontal' && 'md:w-auto md:flex-1')}>
+      <FieldContent
+        className={cn('min-w-0 gap-1.5', layout === 'horizontal' && 'md:w-auto md:flex-1')}
+      >
         {render({
           field,
           fieldState,

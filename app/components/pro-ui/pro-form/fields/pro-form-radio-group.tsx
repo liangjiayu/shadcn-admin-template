@@ -42,7 +42,8 @@ export function ProFormRadioGroup<T extends FieldValues = FieldValues>({
             className={cn(
               direction === 'vertical'
                 ? 'flex flex-col gap-2.5'
-                : 'flex min-h-8 flex-wrap items-center gap-x-5 gap-y-2',
+                : 'flex flex-wrap items-center gap-x-5 gap-y-2',
+              'group-data-[layout=horizontal]/field:md:pt-1.5',
               fieldProps?.className,
             )}
           >

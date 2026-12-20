@@ -44,7 +44,7 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
         const showClear = allowClear && !controlProps.disabled && hasValue;
 
         return (
-          <div className="relative w-full min-w-0">
+          <div className="group/select relative w-full min-w-0">
             <Select
               name={field.name}
               multiple={multiple}
@@ -61,7 +61,8 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
                 onBlur={field.onBlur}
                 className={cn(
                   'w-full min-w-0',
-                  showClear && '*:data-[slot=select-value]:pr-6',
+                  showClear &&
+                    'group-hover/select:[&>svg:last-of-type]:opacity-0 group-has-[[data-slot=select-clear]:focus-visible]/select:[&>svg:last-of-type]:opacity-0',
                   fieldProps?.className,
                 )}
               >
@@ -84,12 +85,13 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
             {showClear && (
               <button
                 type="button"
+                data-slot="select-clear"
                 aria-label="清空选择"
                 onClick={() => {
                   field.onChange(multiple ? [] : null);
                   field.onBlur();
                 }}
-                className="absolute top-1/2 right-6.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="pointer-events-none absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-none group-hover/select:pointer-events-auto group-hover/select:opacity-100 hover:bg-muted hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <X className="size-3.5" aria-hidden="true" />
               </button>
