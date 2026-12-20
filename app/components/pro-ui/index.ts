@@ -1,3 +1,5 @@
+export { PRO_BADGE_COLORS, ProBadge } from './pro-badge';
+export type { ProBadgeColor, ProBadgeProps, ProBadgeSize, ProBadgeVariant } from './pro-badge';
 export { proConfirm } from './pro-confirm';
 export type { ProConfirmOptions } from './pro-confirm';
 export { ProPagination } from './pro-pagination';
