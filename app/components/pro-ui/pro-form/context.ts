@@ -4,7 +4,6 @@ import type { ProFormLabelAlign, ProFormLayout } from './types';
 
 export type ProFormContextValue = {
   layout: ProFormLayout;
-  labelWidth: number;
   labelAlign: ProFormLabelAlign;
   colon: boolean;
   disabled: boolean;
@@ -12,7 +11,6 @@ export type ProFormContextValue = {
 
 export const ProFormContext = createContext<ProFormContextValue>({
   layout: 'vertical',
-  labelWidth: 100,
   labelAlign: 'right',
   colon: true,
   disabled: false,

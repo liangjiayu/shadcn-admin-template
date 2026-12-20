@@ -51,8 +51,14 @@ describe('ProForm fields', () => {
             label="用户名"
             placeholder="请输入用户名"
             allowClear
+            fieldProps={{ className: 'w-48' }}
           />
-          <ProFormPassword control={form.control} name="password" label="密码" />
+          <ProFormPassword
+            control={form.control}
+            name="password"
+            label="密码"
+            fieldProps={{ className: 'w-56' }}
+          />
           <ProFormTextarea
             control={form.control}
             name="bio"
@@ -75,10 +81,16 @@ describe('ProForm fields', () => {
 
     render(<Demo />);
 
+    const usernameInput = screen.getByLabelText('用户名');
+    expect(usernameInput.closest('[data-slot="input-group"]')).toHaveClass('w-48');
+    expect(usernameInput).not.toHaveClass('w-48');
+
     await user.click(screen.getByRole('button', { name: '清空输入' }));
-    expect(screen.getByLabelText('用户名')).toHaveValue('');
+    expect(usernameInput).toHaveValue('');
 
     const passwordInput = screen.getByLabelText('密码');
+    expect(passwordInput.closest('[data-slot="input-group"]')).toHaveClass('w-56');
+    expect(passwordInput).not.toHaveClass('w-56');
     expect(passwordInput).toHaveAttribute('type', 'password');
     await user.click(screen.getByRole('button', { name: '显示密码' }));
     expect(passwordInput).toHaveAttribute('type', 'text');
@@ -101,6 +113,42 @@ describe('ProForm fields', () => {
       bio: 'hello',
       count: null,
     });
+  });
+
+  it('supports negative number typing and external reset in ProFormNumber', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+
+    function Demo() {
+      const form = useForm<{ delta: number | null }>({
+        defaultValues: { delta: 5 },
+      });
+
+      return (
+        <ProForm form={form} onSubmit={onSubmit}>
+          <ProFormNumber control={form.control} name="delta" label="差值" />
+          <button type="button" onClick={() => form.reset({ delta: 20 })}>
+            重置为 20
+          </button>
+          <button type="submit">提交</button>
+        </ProForm>
+      );
+    }
+
+    render(<Demo />);
+    const input = screen.getByLabelText('差值');
+
+    await user.clear(input);
+    await user.type(input, '-5');
+    await user.click(screen.getByRole('button', { name: '提交' }));
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
+    expect(onSubmit.mock.calls[0]?.[0]).toEqual({ delta: -5 });
+
+    await user.click(screen.getByRole('button', { name: '重置为 20' }));
+    expect(input).toHaveValue(20);
   });
 
   it('handles select single/multiple values, mixed string/number options, and clearing', async () => {
@@ -185,12 +233,16 @@ describe('ProForm fields', () => {
             control={form.control}
             name="radio"
             label="单选组"
+            required
+            description="选一个"
             options={MIXED_OPTIONS}
           />
           <ProFormCheckboxGroup
             control={form.control}
             name="checks"
             label="多选组"
+            required
+            description="可多选"
             options={MIXED_OPTIONS}
           />
           <ProFormCheckbox
@@ -215,9 +267,17 @@ describe('ProForm fields', () => {
     const radioGroup = screen.getByRole('radiogroup', { name: '单选组' });
     const stringRadio = screen.getAllByRole('radio', { name: '字符串 1' })[0]!;
     expect(radioGroup).toContainElement(stringRadio);
+    expect(radioGroup).toHaveAttribute('aria-required', 'true');
+    expect(radioGroup).toHaveAttribute('aria-describedby');
+    expect(stringRadio).not.toHaveAttribute('aria-required');
+    expect(stringRadio).not.toHaveAttribute('aria-describedby');
     await user.click(stringRadio);
 
+    const checkboxGroup = screen.getByRole('group', { name: '多选组' });
     const numCheckbox = screen.getByRole('checkbox', { name: '数字 1' });
+    expect(checkboxGroup).toHaveAttribute('aria-describedby');
+    expect(numCheckbox).not.toHaveAttribute('aria-required');
+    expect(numCheckbox).not.toHaveAttribute('aria-describedby');
     await user.click(numCheckbox);
 
     const disabledCheckbox = screen.getByRole('checkbox', { name: '禁用项' });

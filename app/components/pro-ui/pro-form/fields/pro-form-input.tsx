@@ -33,15 +33,17 @@ export function ProFormInput<T extends FieldValues = FieldValues>({
       {...props}
       render={({ field, controlProps }) => {
         const value = field.value ?? '';
+        const { className: inputClassName, ...restFieldProps } = fieldProps ?? {};
 
         if (!allowClear) {
           return (
             <Input
-              {...fieldProps}
+              {...restFieldProps}
               {...field}
               {...controlProps}
               placeholder={placeholder}
               value={value}
+              className={inputClassName}
             />
           );
         }
@@ -49,9 +51,9 @@ export function ProFormInput<T extends FieldValues = FieldValues>({
         const showClear = !controlProps.disabled && String(value).length > 0;
 
         return (
-          <InputGroup data-disabled={controlProps.disabled}>
+          <InputGroup data-disabled={controlProps.disabled} className={inputClassName}>
             <InputGroupInput
-              {...fieldProps}
+              {...restFieldProps}
               {...field}
               {...controlProps}
               placeholder={placeholder}

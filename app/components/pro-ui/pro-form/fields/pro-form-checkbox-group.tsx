@@ -53,13 +53,13 @@ export function ProFormCheckboxGroup<T extends FieldValues = FieldValues>({
               return (
                 <div key={optionKey(option)} className="flex items-center gap-2">
                   <Checkbox
-                    {...controlProps}
                     id={id}
                     ref={index === firstEnabled ? field.ref : undefined}
                     name={field.name}
                     value={optionKey(option)}
                     onBlur={field.onBlur}
                     disabled={optionDisabled}
+                    aria-invalid={controlProps['aria-invalid']}
                     checked={values.includes(option.value)}
                     className={cn(!optionDisabled && 'group-has-disabled/field:opacity-100')}
                     onCheckedChange={(checked) =>

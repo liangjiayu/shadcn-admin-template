@@ -46,12 +46,11 @@ export function ProForm<T extends FieldValues, TOutput extends FieldValues = T>(
   const context = useMemo(
     () => ({
       layout,
-      labelWidth,
       labelAlign,
       colon,
       disabled: locked,
     }),
-    [layout, labelWidth, labelAlign, colon, locked],
+    [layout, labelAlign, colon, locked],
   );
 
   return (

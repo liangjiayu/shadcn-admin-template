@@ -54,10 +54,10 @@ export function ProFormRadioGroup<T extends FieldValues = FieldValues>({
               return (
                 <div key={optionKey(option)} className="flex items-center gap-2">
                   <RadioGroupItem
-                    {...controlProps}
                     id={id}
                     value={optionKey(option)}
                     disabled={optionDisabled}
+                    aria-invalid={controlProps['aria-invalid']}
                     ref={index === firstEnabled ? field.ref : undefined}
                     onBlur={field.onBlur}
                   />

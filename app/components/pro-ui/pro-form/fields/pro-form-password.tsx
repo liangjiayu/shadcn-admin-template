@@ -32,24 +32,26 @@ export function ProFormPassword<T extends FieldValues = FieldValues>({
       {...props}
       render={({ field, controlProps }) => {
         const value = field.value ?? '';
+        const { className: inputClassName, ...restFieldProps } = fieldProps ?? {};
 
         if (!visibilityToggle) {
           return (
             <Input
-              {...fieldProps}
+              {...restFieldProps}
               {...field}
               {...controlProps}
               type="password"
               placeholder={placeholder}
               value={value}
+              className={inputClassName}
             />
           );
         }
 
         return (
-          <InputGroup data-disabled={controlProps.disabled}>
+          <InputGroup data-disabled={controlProps.disabled} className={inputClassName}>
             <InputGroupInput
-              {...fieldProps}
+              {...restFieldProps}
               {...field}
               {...controlProps}
               type={visible ? 'text' : 'password'}
