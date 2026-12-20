@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useDebounceFn } from 'ahooks';
 import dayjs from 'dayjs';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -8,6 +9,9 @@ import {
   ProForm,
   ProFormCheckbox,
   ProFormCheckboxGroup,
+  ProFormCombobox,
+  ProFormDatePicker,
+  ProFormDateRangePicker,
   ProFormInput,
   ProFormItem,
   ProFormNumber,
@@ -17,6 +21,7 @@ import {
   ProFormSwitch,
   ProFormTextarea,
   toast,
+  type ProFormComboboxOption,
   type ProFormLayout,
   type ProFormOption,
 } from '@/components/pro-ui';
@@ -45,6 +50,21 @@ const TAG_OPTIONS: ProFormOption[] = [
   { label: '运维监控', value: 'ops' },
 ];
 
+const CITY_OPTIONS: ProFormComboboxOption[] = [
+  { label: '北京', value: 'bj', keywords: 'beijing' },
+  { label: '上海', value: 'sh', keywords: 'shanghai' },
+  { label: '深圳', value: 'sz', keywords: 'shenzhen' },
+  { label: '杭州', value: 'hz', keywords: 'hangzhou' },
+  { label: '成都', value: 'cd', keywords: 'chengdu' },
+];
+
+const MEMBER_DIRECTORY: (ProFormComboboxOption & { dept: string })[] = [
+  { label: '张三', value: 'u_01', keywords: 'zhangsan', dept: '平台研发' },
+  { label: '李四', value: 'u_02', keywords: 'lisi', dept: '数据中台' },
+  { label: '王五', value: 'u_03', keywords: 'wangwu', dept: '安全风控' },
+  { label: '赵六', value: 'u_04', keywords: 'zhaoliu', dept: '增长运营' },
+];
+
 const GENDER_OPTIONS: ProFormOption[] = [
   { label: '男', value: 'male' },
   { label: '女', value: 'female' },
@@ -60,6 +80,7 @@ const PERMISSION_OPTIONS: ProFormOption[] = [
 
 const formSchema = z.object({
   username: z.string().trim().min(2, '用户名至少 2 个字符'),
+  domain: z.string().trim().min(1, '请输入个人子域名'),
   password: z.string().min(6, '密码至少 6 位'),
   age: z
     .number({ error: '请输入有效年龄' })
@@ -67,6 +88,10 @@ const formSchema = z.object({
     .max(120, '年龄不能超过 120'),
   role: z.string({ error: '请选择角色' }).min(1, '请选择角色'),
   tags: z.array(z.string()).min(1, '至少选择一个业务标签'),
+  city: z.string({ error: '请选择所在城市' }).min(1, '请选择所在城市'),
+  collaborators: z.array(z.string()).min(1, '请至少选择一位协作者'),
+  joinDate: z.string({ error: '请选择入职日期' }).min(1, '请选择入职日期'),
+  validPeriod: z.tuple([z.string(), z.string()], { error: '请选择完整的授权有效期' }),
   gender: z.string({ error: '请选择性别' }).min(1, '请选择性别'),
   permissions: z.array(z.string()).min(1, '至少勾选一项权限'),
   enabled: z.boolean(),
@@ -78,10 +103,15 @@ type FormValues = z.infer<typeof formSchema>;
 
 const DEFAULT_VALUES: Partial<FormValues> = {
   username: '',
+  domain: '',
   password: '',
   age: undefined,
   role: undefined,
   tags: ['core'],
+  city: undefined,
+  collaborators: ['u_01'],
+  joinDate: undefined,
+  validPeriod: undefined,
   gender: 'secret',
   permissions: ['read'],
   enabled: true,
@@ -91,10 +121,15 @@ const DEFAULT_VALUES: Partial<FormValues> = {
 
 const SAMPLE_VALUES: FormValues = {
   username: 'zhangsan',
+  domain: 'zhangsan',
   password: 'Pass@2026',
   age: 28,
   role: 'editor',
   tags: ['core', 'analytics'],
+  city: 'hz',
+  collaborators: ['u_01', 'u_02'],
+  joinDate: dayjs().format('YYYY-MM-DD'),
+  validPeriod: [dayjs().format('YYYY-MM-DD'), dayjs().add(30, 'day').format('YYYY-MM-DD')],
   gender: 'male',
   permissions: ['read', 'write'],
   enabled: true,
@@ -120,11 +155,41 @@ async function submitUserForm(values: FormValues): Promise<SubmitResponse> {
 export default function ProFormExamples() {
   const [layout, setLayout] = useState<ProFormLayout>('vertical');
   const [result, setResult] = useState<SubmitResponse | null>(null);
+  const [memberOptions, setMemberOptions] = useState<ProFormComboboxOption[]>(MEMBER_DIRECTORY);
+  const [memberLoading, setMemberLoading] = useState(false);
+  const searchTimerRef = useRef<number | undefined>(undefined);
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: DEFAULT_VALUES as FormValues,
   });
   const { isSubmitting } = form.formState;
+
+  const { run: handleMemberSearch } = useDebounceFn(
+    (keyword: string) => {
+      window.clearTimeout(searchTimerRef.current);
+      setMemberLoading(true);
+      searchTimerRef.current = window.setTimeout(() => {
+        const q = keyword.trim().toLowerCase();
+        setMemberOptions(
+          q
+            ? MEMBER_DIRECTORY.filter(
+                (item) =>
+                  String(item.label).toLowerCase().includes(q) ||
+                  item.keywords?.toLowerCase().includes(q) ||
+                  item.dept.toLowerCase().includes(q),
+              )
+            : MEMBER_DIRECTORY,
+        );
+        setMemberLoading(false);
+      }, 250);
+    },
+    { wait: 200 },
+  );
+
+  useEffect(() => {
+    return () => window.clearTimeout(searchTimerRef.current);
+  }, []);
 
   const handleSubmit = async (values: FormValues) => {
     const response = await submitUserForm(values);
@@ -140,7 +205,7 @@ export default function ProFormExamples() {
   return (
     <ExampleCard
       title="基础表单"
-      description="展示已封装的全部常用表单控件，支持 React Hook Form 与 Zod 校验，以及垂直/水平布局切换与异步提交锁定。"
+      description="在一个完整表单中覆盖已封装的全部常用表单控件，支持 React Hook Form 与 Zod 校验、垂直/水平布局切换、前后缀输入、搜索选择、日期选择与异步提交锁定。"
     >
       <div className="max-w-xl space-y-5">
         <div className="flex items-center gap-2">
@@ -166,6 +231,16 @@ export default function ProFormExamples() {
             allowClear
             placeholder="请输入用户名"
           />
+          <ProFormInput
+            control={form.control}
+            name="domain"
+            label="个人空间"
+            required
+            allowClear
+            prefix="https://"
+            suffix=".example.com"
+            placeholder="请输入子域名"
+          />
           <ProFormPassword
             control={form.control}
             name="password"
@@ -180,6 +255,7 @@ export default function ProFormExamples() {
             required
             min={18}
             max={120}
+            suffix="岁"
             placeholder="请输入年龄（18–120）"
           />
           <ProFormSelect
@@ -198,6 +274,47 @@ export default function ProFormExamples() {
             multiple
             placeholder="请选择负责模块（可多选）"
             options={TAG_OPTIONS}
+          />
+          <ProFormCombobox
+            control={form.control}
+            name="city"
+            label="所在城市"
+            required
+            placeholder="输入中文或拼音搜索城市"
+            options={CITY_OPTIONS}
+          />
+          <ProFormCombobox
+            control={form.control}
+            name="collaborators"
+            label="协作者"
+            required
+            multiple
+            placeholder="输入姓名、拼音或部门远程搜索"
+            options={memberOptions}
+            loading={memberLoading}
+            onSearch={handleMemberSearch}
+            renderOption={(option) => {
+              const member = MEMBER_DIRECTORY.find((item) => item.value === option.value);
+              return (
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span>{option.label}</span>
+                  {member && <span className="text-xs text-muted-foreground">{member.dept}</span>}
+                </div>
+              );
+            }}
+          />
+          <ProFormDatePicker
+            control={form.control}
+            name="joinDate"
+            label="入职日期"
+            required
+            displayFormat="YYYY年MM月DD日"
+          />
+          <ProFormDateRangePicker
+            control={form.control}
+            name="validPeriod"
+            label="授权有效期"
+            required
           />
           <ProFormRadioGroup
             control={form.control}
@@ -231,6 +348,8 @@ export default function ProFormExamples() {
             name="bio"
             label="个人简介"
             rows={3}
+            maxLength={200}
+            showCount
             description="选填，最多 200 字。"
             placeholder="介绍一下负责的业务范围"
           />

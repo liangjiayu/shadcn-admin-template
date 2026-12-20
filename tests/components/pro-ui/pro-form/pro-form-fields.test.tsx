@@ -298,4 +298,107 @@ describe('ProForm fields', () => {
       enabled: true,
     });
   });
+
+  it('supports prefix/suffix on input and number, and showCount on textarea', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+
+    function Demo() {
+      const form = useForm<{
+        plain: string;
+        domain: string;
+        price: number | null;
+        remark: string;
+        notes: string;
+      }>({
+        defaultValues: {
+          plain: 'raw',
+          domain: 'admin',
+          price: 99,
+          remark: '初始内容',
+          notes: 'abc',
+        },
+      });
+
+      return (
+        <ProForm form={form} onSubmit={onSubmit}>
+          <ProFormInput
+            control={form.control}
+            name="plain"
+            label="普通输入"
+            prefix=""
+            suffix={false}
+          />
+          <ProFormInput
+            control={form.control}
+            name="domain"
+            label="域名"
+            prefix="https://"
+            suffix=".example.com"
+            allowClear
+            fieldProps={{ className: 'w-72' }}
+          />
+          <ProFormNumber
+            control={form.control}
+            name="price"
+            label="金额"
+            prefix="¥"
+            suffix="元"
+            fieldProps={{ className: 'w-48' }}
+          />
+          <ProFormTextarea
+            control={form.control}
+            name="remark"
+            label="备注"
+            showCount
+            maxLength={20}
+            fieldProps={{ className: 'w-80' }}
+          />
+          <ProFormTextarea control={form.control} name="notes" label="说明" showCount />
+          <button type="submit">提交</button>
+        </ProForm>
+      );
+    }
+
+    render(<Demo />);
+
+    // 空字符串/布尔值 prefix、suffix 不包裹 InputGroup
+    expect(screen.getByLabelText('普通输入').closest('[data-slot="input-group"]')).toBeNull();
+
+    const domainInput = screen.getByLabelText('域名');
+    expect(domainInput.closest('[data-slot="input-group"]')).toHaveClass('w-72');
+    expect(screen.getByText('https://')).toBeInTheDocument();
+    expect(screen.getByText('.example.com')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '清空输入' }));
+    expect(domainInput).toHaveValue('');
+    await user.type(domainInput, 'console');
+
+    const priceInput = screen.getByLabelText('金额');
+    expect(priceInput.closest('[data-slot="input-group"]')).toHaveClass('w-48');
+    expect(screen.getByText('¥')).toBeInTheDocument();
+    expect(screen.getByText('元')).toBeInTheDocument();
+    await user.clear(priceInput);
+    await user.type(priceInput, '188');
+
+    const remarkTextarea = screen.getByLabelText('备注');
+    expect(remarkTextarea.closest('[data-slot="input-group"]')).toHaveClass('w-80');
+    expect(screen.getByText('4 / 20')).toBeInTheDocument();
+    await user.type(remarkTextarea, '补充');
+    expect(screen.getByText('6 / 20')).toBeInTheDocument();
+
+    expect(screen.getByText('3')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '提交' }));
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
+    expect(onSubmit.mock.calls[0]?.[0]).toEqual({
+      plain: 'raw',
+      domain: 'console',
+      price: 188,
+      remark: '初始内容补充',
+      notes: 'abc',
+    });
+  });
 });

@@ -1,5 +1,4 @@
 import { cn } from 'cn';
-import { X } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import type { FieldValues } from 'react-hook-form';
 
@@ -12,6 +11,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+import {
+  CLEARABLE_GROUP_CLASS,
+  CLEARABLE_HIDE_TRAILING_ICON_CLASS,
+  FieldClearButton,
+} from '../field-parts';
 import { optionKey } from '../options';
 import { ProFormField } from '../pro-form-field';
 import type { ProFormFieldPropsWithControl, ProFormOption } from '../types';
@@ -43,8 +47,10 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
           : field.value != null && field.value !== '';
         const showClear = allowClear && !controlProps.disabled && hasValue;
 
+        const { className: controlClassName, ...restFieldProps } = fieldProps ?? {};
+
         return (
-          <div className="group/select relative w-full min-w-0">
+          <div className={cn(CLEARABLE_GROUP_CLASS, controlClassName)}>
             <Select
               name={field.name}
               multiple={multiple}
@@ -55,16 +61,11 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
               disabled={controlProps.disabled}
             >
               <SelectTrigger
-                {...fieldProps}
+                {...restFieldProps}
                 {...controlProps}
                 ref={field.ref}
                 onBlur={field.onBlur}
-                className={cn(
-                  'w-full min-w-0',
-                  showClear &&
-                    'group-hover/select:[&>svg:last-of-type]:opacity-0 group-has-[[data-slot=select-clear]:focus-visible]/select:[&>svg:last-of-type]:opacity-0',
-                  fieldProps?.className,
-                )}
+                className={cn('w-full min-w-0', showClear && CLEARABLE_HIDE_TRAILING_ICON_CLASS)}
               >
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
@@ -83,18 +84,14 @@ export function ProFormSelect<T extends FieldValues = FieldValues>({
               </SelectContent>
             </Select>
             {showClear && (
-              <button
-                type="button"
-                data-slot="select-clear"
-                aria-label="清空选择"
-                onClick={() => {
+              <FieldClearButton
+                dataSlot="select-clear"
+                ariaLabel="清空选择"
+                onClear={() => {
                   field.onChange(multiple ? [] : null);
                   field.onBlur();
                 }}
-                className="pointer-events-none absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-none group-hover/select:pointer-events-auto group-hover/select:opacity-100 hover:bg-muted hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                <X className="size-3.5" aria-hidden="true" />
-              </button>
+              />
             )}
           </div>
         );
