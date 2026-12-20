@@ -65,7 +65,6 @@ type ModalRecord = {
   options: ModalOptions;
   resolve: (value: boolean) => void;
   result: boolean;
-  settled: boolean;
 };
 
 /** 语义类型对应的图标浅色与深色样式映射 */
@@ -118,7 +117,6 @@ function openModal(options: ModalOptions): Promise<boolean> {
         options,
         resolve,
         result: false,
-        settled: false,
       },
     ];
     emitChange();
@@ -129,7 +127,7 @@ function closeModal(id: number, value: boolean) {
   let changed = false;
 
   records = records.map((record) => {
-    if (record.id !== id || record.settled) {
+    if (record.id !== id || !record.open) {
       return record;
     }
 
@@ -138,13 +136,14 @@ function closeModal(id: number, value: boolean) {
       ...record,
       open: false,
       result: value,
-      settled: true,
     };
   });
 
   if (changed) {
     emitChange();
   }
+
+  return changed;
 }
 
 function finalizeModal(id: number) {
@@ -164,14 +163,14 @@ function closeAllModals() {
     const pending = records;
     records = [];
     for (const record of pending) {
-      record.resolve(record.settled ? record.result : false);
+      record.resolve(record.open ? false : record.result);
     }
     return;
   }
 
   let changed = false;
   records = records.map((record) => {
-    if (!record.open && record.settled) {
+    if (!record.open) {
       return record;
     }
 
@@ -179,8 +178,7 @@ function closeAllModals() {
     return {
       ...record,
       open: false,
-      result: record.settled ? record.result : false,
-      settled: true,
+      result: false,
     };
   });
 
@@ -200,13 +198,7 @@ function createShortcut(type: ModalType) {
 }
 
 export const modal = {
-  confirm: (options: ModalOptions): Promise<boolean> =>
-    openModal({
-      cancelText: '取消',
-      okText: '确认',
-      showCancel: true,
-      ...options,
-    }),
+  confirm: openModal,
   info: createShortcut('info'),
   success: createShortcut('success'),
   warning: createShortcut('warning'),
@@ -256,7 +248,6 @@ function ModalItem({ record }: { record: ModalRecord }) {
 
   const [loading, setLoading] = useState(false);
   const loadingRef = useRef(false);
-  const cancelledRef = useRef(false);
 
   const resolvedIcon = resolveIcon(type, icon);
   const hasDescription = hasContent(description);
@@ -266,7 +257,7 @@ function ModalItem({ record }: { record: ModalRecord }) {
   const resolvedCancelDisabled = loading || cancelProps?.disabled;
 
   const handleConfirm = () => {
-    if (loadingRef.current || record.settled) return;
+    if (loadingRef.current || !record.open) return;
 
     try {
       const result = onOk?.();
@@ -297,14 +288,12 @@ function ModalItem({ record }: { record: ModalRecord }) {
   ) => {
     if (nextOpen) return;
 
-    if (loadingRef.current || record.settled || cancelledRef.current) {
+    if (loadingRef.current || !closeModal(record.id, false)) {
       eventDetails.cancel();
       return;
     }
 
-    cancelledRef.current = true;
     onCancel?.();
-    closeModal(record.id, false);
   };
 
   const handleOpenChangeComplete = (open: boolean) => {
@@ -312,6 +301,17 @@ function ModalItem({ record }: { record: ModalRecord }) {
       finalizeModal(record.id);
     }
   };
+
+  const header = (
+    <AlertDialogHeader
+      className={
+        resolvedIcon && !isSmall ? 'min-w-0 flex-1 place-items-start text-left' : undefined
+      }
+    >
+      <AlertDialogTitle>{title}</AlertDialogTitle>
+      {hasDescription ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}
+    </AlertDialogHeader>
+  );
 
   return (
     <AlertDialog
@@ -342,20 +342,10 @@ function ModalItem({ record }: { record: ModalRecord }) {
             >
               {resolvedIcon}
             </span>
-            <AlertDialogHeader
-              className={cn(!isSmall && 'min-w-0 flex-1 place-items-start text-left')}
-            >
-              <AlertDialogTitle>{title}</AlertDialogTitle>
-              {hasDescription ? (
-                <AlertDialogDescription>{description}</AlertDialogDescription>
-              ) : null}
-            </AlertDialogHeader>
+            {header}
           </div>
         ) : (
-          <AlertDialogHeader>
-            <AlertDialogTitle>{title}</AlertDialogTitle>
-            {hasDescription ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}
-          </AlertDialogHeader>
+          header
         )}
         <AlertDialogFooter
           className={cn(!showCancel && 'group-data-[size=sm]/alert-dialog-content:grid-cols-1')}

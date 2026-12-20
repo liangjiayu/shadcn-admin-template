@@ -1,18 +1,9 @@
 import { ShieldAlertIcon } from 'lucide-react';
-import { useState } from 'react';
 
-import { modal, toast, type ModalSize } from '@/components/pro-ui';
+import { modal, toast } from '@/components/pro-ui';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 
 import { ExampleCard } from '../../components/example-card';
-import { SegmentedToggle, type SegmentedToggleOption } from '../../components/segmented-toggle';
-
-const SIZE_OPTIONS: SegmentedToggleOption<ModalSize>[] = [
-  { label: 'default', value: 'default' },
-  { label: 'sm', value: 'sm' },
-];
 
 async function showBasicConfirm() {
   const confirmed = await modal.confirm({
@@ -41,7 +32,7 @@ async function showDestructiveConfirm() {
   }
 }
 
-function BasicConfirmExample() {
+function ConfirmExample() {
   return (
     <div className="flex flex-wrap gap-2">
       <Button onClick={showBasicConfirm} variant="outline">
@@ -54,80 +45,53 @@ function BasicConfirmExample() {
   );
 }
 
-function SemanticAlertExample() {
-  const [size, setSize] = useState<ModalSize>('default');
-  const [showIcon, setShowIcon] = useState(true);
-
-  const iconOption = showIcon ? undefined : null;
-
+function InfoTypesExample() {
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">尺寸</span>
-          <SegmentedToggle onChange={setSize} options={SIZE_OPTIONS} value={size} />
-        </div>
-
-        <Label className="w-fit cursor-pointer gap-2 font-normal">
-          <Switch checked={showIcon} onCheckedChange={setShowIcon} size="sm" />
-          显示图标
-        </Label>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <Button
-          onClick={() =>
-            void modal.info({
-              description: '系统将于今晚 23:00 进行例行维护，预计持续 15 分钟。',
-              icon: iconOption,
-              size,
-              title: '系统维护通知',
-            })
-          }
-          variant="outline"
-        >
-          信息
-        </Button>
-        <Button
-          onClick={() =>
-            void modal.success({
-              description: '批量导入完成，共新增 24 条有效记录。',
-              icon: iconOption,
-              size,
-              title: '导入成功',
-            })
-          }
-          variant="outline"
-        >
-          成功
-        </Button>
-        <Button
-          onClick={() =>
-            void modal.warning({
-              description: '当前套餐余量不足 10%，请及时续费以免影响服务。',
-              icon: iconOption,
-              size,
-              title: '额度预警',
-            })
-          }
-          variant="outline"
-        >
-          警告
-        </Button>
-        <Button
-          onClick={() =>
-            void modal.error({
-              description: '当前账号缺少审批权限，请联系管理员分配后再试。',
-              icon: iconOption,
-              size,
-              title: '无法提交审批',
-            })
-          }
-          variant="outline"
-        >
-          错误
-        </Button>
-      </div>
+    <div className="flex flex-wrap gap-2">
+      <Button
+        onClick={() =>
+          void modal.info({
+            description: '系统将于今晚 23:00 进行例行维护，预计持续 15 分钟。',
+            title: '系统维护通知',
+          })
+        }
+        variant="outline"
+      >
+        信息
+      </Button>
+      <Button
+        onClick={() =>
+          void modal.success({
+            description: '批量导入完成，共新增 24 条有效记录。',
+            title: '导入成功',
+          })
+        }
+        variant="outline"
+      >
+        成功
+      </Button>
+      <Button
+        onClick={() =>
+          void modal.warning({
+            description: '当前套餐余量不足 10%，请及时续费以免影响服务。',
+            title: '额度预警',
+          })
+        }
+        variant="outline"
+      >
+        警告
+      </Button>
+      <Button
+        onClick={() =>
+          void modal.error({
+            description: '当前账号缺少审批权限，请联系管理员分配后再试。',
+            title: '无法提交审批',
+          })
+        }
+        variant="outline"
+      >
+        错误
+      </Button>
     </div>
   );
 }
@@ -178,6 +142,51 @@ function AsyncExample() {
   );
 }
 
+function showSmallConfirm() {
+  void modal.confirm({
+    cancelText: '不允许',
+    description: '是否允许此外部应用访问当前工作区数据？',
+    okText: '允许',
+    size: 'sm',
+    title: '允许应用访问？',
+  });
+}
+
+function showSmallInfo() {
+  void modal.success({
+    description: '报表文件已生成，可前往下载中心查看。',
+    size: 'sm',
+    title: '导出完成',
+  });
+}
+
+function showSmallDestructive() {
+  void modal.confirm({
+    description: '删除后该记录将无法恢复，请谨慎操作。',
+    okText: '删除',
+    okVariant: 'destructive',
+    size: 'sm',
+    title: '删除此记录？',
+    type: 'error',
+  });
+}
+
+function SmallSizeExample() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button onClick={showSmallConfirm} variant="outline">
+        小尺寸确认
+      </Button>
+      <Button onClick={showSmallInfo} variant="outline">
+        小尺寸提示
+      </Button>
+      <Button onClick={showSmallDestructive} variant="destructive">
+        小尺寸删除
+      </Button>
+    </div>
+  );
+}
+
 function showCustomContent() {
   void modal.confirm({
     cancelText: '稍后再说',
@@ -198,6 +207,27 @@ function showCustomContent() {
     title: '重置 API 密钥？',
     type: 'warning',
   });
+}
+
+function showWithoutIcon() {
+  void modal.info({
+    description: '将 icon 设为 null 或 false 可隐藏语义弹窗的默认图标。',
+    icon: null,
+    title: '纯文本提示',
+  });
+}
+
+function CustomExample() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button onClick={showCustomContent} variant="outline">
+        自定义图标与富文本
+      </Button>
+      <Button onClick={showWithoutIcon} variant="outline">
+        隐藏默认图标
+      </Button>
+    </div>
+  );
 }
 
 function showStackedModals() {
@@ -229,14 +259,11 @@ function showStackedModals() {
   });
 }
 
-function CustomExample() {
+function CloseAllExample() {
   return (
     <div className="flex flex-wrap gap-2">
-      <Button onClick={showCustomContent} variant="outline">
-        自定义图标与富文本
-      </Button>
       <Button onClick={showStackedModals} variant="outline">
-        多实例叠加与 closeAll
+        打开叠加弹窗
       </Button>
     </div>
   );
@@ -249,28 +276,42 @@ export default function ModalExamples() {
         title="确认对话框"
         description="使用 modal.confirm 触发双按钮二次确认，支持普通与危险操作并通过 await 获取结果。"
       >
-        <BasicConfirmExample />
+        <ConfirmExample />
       </ExampleCard>
 
       <ExampleCard
         title="信息提示"
-        description="提供 info、success、warning、error 单按钮强提示，支持切换 default / sm 尺寸与控制图标显示。"
+        description="提供 info、success、warning、error 四种单按钮语义提示，默认展示对应实心图标。"
       >
-        <SemanticAlertExample />
+        <InfoTypesExample />
       </ExampleCard>
 
       <ExampleCard
-        title="异步关闭与失败重试"
+        title="异步关闭"
         description="onOk 返回 Promise 时自动展示加载态并锁定关闭；抛错后恢复按钮状态供用户重试。"
       >
         <AsyncExample />
       </ExampleCard>
 
       <ExampleCard
-        title="自定义与多实例"
-        description="支持自定义图标、按钮文案与富文本描述，以及多弹窗叠加和 modal.closeAll 批量关闭。"
+        title="小尺寸"
+        description='设置 size="sm" 切换为紧凑居中布局，图标居中放大展示，适配轻量提示与危险确认场景。'
+      >
+        <SmallSizeExample />
+      </ExampleCard>
+
+      <ExampleCard
+        title="自定义图标与内容"
+        description="支持传入自定义图标或设置 icon={null} 隐藏默认图标，以及自定义按钮文案与富文本描述。"
       >
         <CustomExample />
+      </ExampleCard>
+
+      <ExampleCard
+        title="多实例与关闭全部"
+        description="支持多弹窗叠加展示，调用 modal.closeAll() 可一次性关闭当前所有弹窗。"
+      >
+        <CloseAllExample />
       </ExampleCard>
     </div>
   );

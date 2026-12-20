@@ -101,6 +101,11 @@ export const uiLibrary = {
           name: 'AspectRatio 固定比例',
           Content: lazy(() => import('./aspect-ratio')),
         },
+        {
+          slug: 'attachment',
+          name: 'Attachment 附件',
+          Content: lazy(() => import('./attachment')),
+        },
         { slug: 'card', name: 'Card 卡片', Content: lazy(() => import('./card')) },
         { slug: 'item', name: 'Item 列表项', Content: lazy(() => import('./item')) },
         {
